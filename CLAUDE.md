@@ -499,6 +499,35 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     never runs on the lab origin (hence postMessage rather than a blob URL).
 - **/honda-acura** — Honda × Acura HTML5 display-ad case study (PB Productions branded).
   Self-contained; `?still` mode for screenshots; og:image must stay an absolute URL.
+- **/dealer-ads-case-study** — "One ad. A thousand car dealers." (Nov 29 2026): the brand-free
+  successor to `/honda-acura`, which has been a not-found placeholder since Sep 9 2026. Philip's
+  brief: everything from the original case study plus the summer and fall digital work, framed
+  as problem → solution ("the problem was all of those ads, the solution was AI; the problem was
+  not knowing how to do leaves, the solution was a custom ad builder"), **with Honda, Acura,
+  Targetbase and AcrobatAnt kept out — talk about "a car dealer"**. Five chapters (volume,
+  leaves, notes, proof, social video), then lineage, results and a summary table.
+  - **No brand, client or real dealer name may appear** — in copy, alt text, file names, JSON-LD
+    or pictures. The page says "a car brand's dealer network", "two brands", "Brand 1 / Brand 2".
+    Do not name the models, the brand fonts, or the brands' service taglines either. Grep the
+    page AND check every new picture by eye; the clean pass checked all 1,888 real dealer
+    names from `AcrobatAnt-HNDACR-Fall-Digital/dealers.js` and `honda-acura/assets/dealers.json`.
+  - **Every picture is a render of the shipped code** with the logo swapped for a "BRAND"
+    placeholder, invented dealer names in the tokens, and shirt lettering / three grille
+    emblems blurred. The harness that made them is `.claude/dealer-ads-case-study/` (README
+    there); it reproduces the committed images byte for byte. Wall tiles use frame one for the
+    A/B cuts on purpose: frame two is the technicians, whose uniforms carry the brand names.
+  - The live leaf demo runs `js/leaf-engine.js`, a copy of the fall ads' engine with the sprite
+    set names and brand comments neutralised (procedural leaves only; no client sprites ship).
+    Record → Replay uses the engine's own `loadRecording`/`startReplay`.
+  - Numbers on the page and where they come from: 36 / 1,012 (784 + 228) / 18,216 / 12 rounds /
+    17 hrs / 3 tokens / 5 parallel sessions from the original page; 3,672 videos and 918
+    dealers from the Jones show (`jones/slides.js`) and the summer social manifest; 58 notes
+    (56 done, 1 partial, 1 flagged), Aug 19 → Aug 24, Version 3 on Sep 3, from the fall board's
+    `rounds.json` / `feedback.json`; 23 of the 24 animated fall ads carry a take (HND_300x50_A
+    has no `recipe.json`); engine 52,500 bytes, the 300×600 recipe 1,825 bytes.
+  - **Not on the root index yet.** The Case Studies shelf holds 5; its grid rules fill rows only
+    at 2, 4, 5, 7 or 8 cards, so a sixth needs a layout decision from Philip. It is in the sitemap
+    and `llms.txt`.
 - **/ai-solves-billing** — case study on the AI billing workflow (spoken timesheets → QBO
   invoices). Shipped briefly as `/billing`; `vercel.json` keeps that path redirecting.
   Single self-contained `index.html`, no local assets. **Deliberately carries no real

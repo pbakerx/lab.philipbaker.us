@@ -64,6 +64,7 @@ PAGES = [
     "404.html",
     "ai-solves-billing/index.html",
     "second-brain-case-study/index.html",
+    "dealer-ads-case-study/index.html",
     "widget-maker/index.html",
     "missile-command/index.html",
     "missile-command-deluxe/index.html",

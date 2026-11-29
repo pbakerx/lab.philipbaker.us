@@ -80,6 +80,14 @@ Home page: https://philipbaker.us
   businesses consolidated projects, hours, receivables and renewals into a single
   system he can talk to from the car. The names and figures in its screenshots
   are fictional, and the page says so.
+- [One ad. A thousand car dealers.](https://lab.philipbaker.us/dealer-ads-case-study/):
+  A problem-and-solution case study on seasonal service ads for a car brand's
+  dealer network: 36 ads a season in six sizes, personalized for 1,012
+  dealerships as 18,216 display files, plus 3,672 social videos, made by one
+  person with AI. It shows the custom ad builder made to animate falling leaves,
+  with a live demo running the same leaf engine the ads ship. Client and brand
+  names are withheld, brand marks in its pictures are replaced, the dealer names
+  are invented, and the page says so.
 
 ## Archive
 
