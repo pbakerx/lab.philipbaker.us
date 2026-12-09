@@ -1,0 +1,198 @@
+/* ============================================================================
+   THE SHOW: every slide, in order.  This is the only file to edit for content.
+
+   REORDER   move a { ... } block up or down. Numbers on screen follow.
+   REMOVE    delete the block, or add  skip: true  to keep it but hide it.
+   ADD       copy a block, give it a new id.
+
+   A slide opens on its TITLE, then each entry in  steps  is one more press of
+   the arrow key (a "phase").  noTitle: true  skips the title screen, so the
+   slide opens straight on its first step with the title above it.
+
+   autoAdvance: 5000  holds the opening screen for that many milliseconds, then
+             advances to the next screen of the same slide. A key press during the
+             wait cancels the timer, so it will not double-advance.
+
+   FILES     anything named in  file:  is looked for in  media/  which is your
+             DropFolder. Until a file with that exact name is there, the slide
+             shows a clean placeholder that tells you the name it is waiting for.
+
+   STEP TYPES
+     tree      { type:'tree', items:[ 'Name', or { k:'1991', name, line, hot:true } ] }
+               title: '...'  on a step replaces the slide's headline for that step only.
+               titleSize: 66  on the slide sets the headline size for a long one.
+               bold:true  sets a name in black.  bigSubs:true  makes that item's small lines larger and bold.
+               the title shrinks and the lines draw out of it, on one screen
+               factsSide: true  puts the facts list beside the grid instead of top right (for a long headline).
+               link: 'https://...'  on a media step makes the whole grid open that address in a new tab.
+     media     { type:'media', items:[ { kind:'video'|'image'|'audio', file, label } ] }
+               loop: 15  on an ads step replays every ad each 15 seconds.
+     ads       { type:'ads', items:[ { src, w, h, z (zoom), label }, { stack:[ ... ] } ] }
+     showcase  { type:'showcase', items:[ { name, src (a live page) or file, kind, note } ] }
+               each item is its own press of the arrow key
+     icons     { type:'icons', items:[ { name, line, mark, icon (optional file) } ] }
+     list      { type:'list', items:[ { name, line } ], big:true for a large typographic list }
+     teams / org    the two diagrams near the end; their words are below.
+               A tool's logo is used if  DropFolder/icons/<name>.svg  exists
+               (claude.svg, chatgpt.svg, grok.svg, runway.svg, elevenlabs.svg ...).
+   ========================================================================== */
+
+window.SHOW = {
+  name: 'Koch Comm',
+  date: 'Dec 9, 2026',
+
+  /* The remote agent's line. Change "room" here AND in api/kochshow.js together. */
+  remote: { on: true, room: 'koch-comm-aa04a418f352' },
+
+  slides: [
+
+    { id: 'intelligence-age', title: 'The Intelligence Age',
+      sub: 'Change. Change. Change. Overwhelming.' },
+
+    { id: 'years', title: '1987 to 2020', sub: 'First in on every new technology.', autoAdvance: 5000, aliases: ['1987', 'timeline', 'career', 'growth'],
+      steps: [
+        { type: 'tree', label: 'Growth', grow: true, x0: 660, x1: 930, items: [
+          { k: 'Pre-87', name: 'Computer programming', bold: true },
+          { k: '1987–1988', name: 'Freelance', items: ['Art direction', 'Yellow Pages design', 'Desktop publishing'] },
+          { k: '1991–1999', name: 'Ackerman McQueen', bigSubs: true, items: ['Created Mac Network', 'Created Digital Video Department', 'Created Internet Department'] },
+          { k: '2000–2020', name: 'StapleGun', items: ['All of it, at scale, with people'] }
+        ] }
+      ] },
+
+    { id: 'last-6-years', title: 'The Last 6 Years', sub: 'Rate of Change. Speed to market.' },
+
+    { id: 'agency', title: 'The work of a full-\u2060service creative agency from my chair.', titleSize: 66, autoAdvance: 5000, aliases: ['clients', 'chair', 'agency', 'agency from my chair'],
+      steps: [
+        { type: 'tree', label: 'Clients', items: [
+          'AcrobatAnt', 'Pokes with a Purpose', 'NIL-OSU Athletics', 'Perillo Tours', 'Ruby Tuesday', 'Mazzio’s',
+          'Oklahoma Education Impact Initiative', 'VIP Luxury Seating',
+          'BibleDiscovery.app', 'Assist AI',
+          /* added from the project folders. Delete any that do not belong: */
+          'Honda · Acura', 'Brock Institute'
+        ] }
+      ] },
+
+    { id: 'mazzios', title: 'New Ways to Produce', noTitle: true, aliases: ['mazzios', 'mazzio', 'new ways to produce', 'produce', 'spots'],
+      steps: [
+        /* three spots, muted, each looping while Philip talks. Drop the files into media/ with these exact names. */
+        { type: 'media', label: 'Mazzio’s', grid: 3, muted: true, autoplay: true, items: [
+          { kind: 'video', file: 'mazzios-cheezzy-spot.mp4', label: 'Cheezzy Bread' },
+          { kind: 'video', file: 'mazzios-spot-2.mp4', label: 'Mazzio’s spot 2' },
+          { kind: 'video', file: 'mazzios-spot-3.mp4', label: 'Mazzio’s spot 3' }
+        ] }
+      ] },
+
+    { id: 'okeii', title: 'Comprehensive Campaign Production', noTitle: true, aliases: ['okeii', 'oklahoma education impact initiative', 'campaign', 'campaign production'],
+      steps: [
+        { type: 'media', label: 'OKEII', grid: 3, link: 'https://youtu.be/AcRRiqcDmBk?si=0UYyF2UDx6M2mj9j', factsSide: true,
+          facts: ['Mixed media.', 'Video production.', 'Audio production.', 'Voice talent.', 'On-camera talent.'], items: [
+          { kind: 'image', file: 'okeii-grid-1.jpg', label: 'OK 50th in public education' },
+          { kind: 'image', file: 'okeii-grid-2.jpg', label: 'The Strong Readers Act' },
+          { kind: 'image', file: 'okeii-grid-3.jpg', label: 'More reading coaches' },
+          { kind: 'image', file: 'okeii-grid-4.jpg', label: 'Help me' },
+          { kind: 'image', file: 'okeii-grid-5b.jpg', label: 'Better lives' },
+          { kind: 'image', file: 'okeii-grid-6.jpg', label: 'Help us' },
+          { kind: 'image', file: 'okeii-grid-7.jpg', label: '1-in-6, with speaker' },
+          { kind: 'image', file: 'okeii-grid-8.jpg', label: 'Think critically and creatively' },
+          { kind: 'image', file: 'okeii-grid-9.jpg', label: "Help strengthen Oklahoma's reading laws" }
+        ] }
+      ] },
+
+    { id: 'honda-acura', title: 'Honda Acura', noTitle: true, aliases: ['honda', 'acura'],
+      steps: [
+        { type: 'ads', label: 'Digital', title: 'Custom HTML Animation', loop: 15,
+          facts: ['18,216 ads', '876 dealers'],
+          tech: 'HTML5 + CSV', items: [
+          { src: '/AcrobatAnt-HNDACR-Fall-Digital/rounds/rv2/ads/HND_300x600_A/index.html', w: 300, h: 600, z: 1.1, label: 'Honda 300 × 600' },
+          { src: '/AcrobatAnt-HNDACR-Fall-Digital/rounds/rv2/ads/ACR_300x600_A/index.html', w: 300, h: 600, z: 1.1, label: 'Acura 300 × 600 A' },
+          { src: '/AcrobatAnt-HNDACR-Fall-Digital/rounds/rv2/ads/ACR_300x600_B/index.html', w: 300, h: 600, z: 1.1, label: 'Acura 300 × 600 B' }
+        ] }
+      ] },
+
+    { id: 'custom-everything', title: 'Now we make custom everything.', aliases: ['custom', 'custom everything'],
+      steps: [
+        { type: 'showcase', items: [
+          { name: 'Ad Builder for Honda Acura', src: 'embeds/leaf-lab/leaves-lab.html',
+            note: 'Built for the Honda and Acura fall work.' }
+        ] }
+      ] },
+
+    { id: 'app-development', title: 'App and Web Development', noTitle: true, aliases: ['apps'],
+      steps: [
+        { type: 'icons', items: [
+          { name: 'BibleDiscovery.app', line: 'Scripture study app', mark: 'BD' },
+          { name: 'Widget Maker', line: 'Type a wish, get a working widget', mark: 'WM' },
+          { name: 'Assist AI', line: 'AI assistant product', mark: 'Ai' },
+          { name: 'My Assist Hearing', line: 'Hearing companion app', mark: 'MH' },
+          { name: 'Roast Machine', line: 'iPhone app', mark: 'RM' },
+          { name: 'PlainPaste', line: 'Mac menu bar utility', mark: 'PP' },
+          { name: 'Pocket GPT', line: 'A real GPT that trains in the page', mark: 'PG' },
+          { name: 'Maze Wars+', line: 'Online multiplayer, in a browser', mark: 'MW' },
+          { name: 'Emergence', line: 'Web app', mark: 'Em' },
+          { name: 'CheckMate', line: 'Chess analysis', mark: 'CM' },
+          { name: 'What’s That Video', line: 'Video lookup', mark: 'WV' }
+        ] }
+      ] },
+
+    { id: 'research', title: 'Proactive Autonomy', noTitle: true,
+      aliases: ['seo', 'search', 'adwords', 'media', 'research', 'proactive autonomy', 'proactive'],
+      steps: [
+        { type: 'list', big: true, items: [
+          { name: 'Proactive Autonomy', items: ['SEO', 'AdWords', 'Research'] }
+        ] }
+      ] },
+
+    { id: 'recent-examples', title: 'Working from the Phone', aliases: ['working from the phone', 'working', 'recent', 'recent examples', 'phone', 'phone it in', 'call', 'call the office', 'office'] },
+
+    { id: 'press-videos', title: 'Press Videos', noTitle: true, aliases: ['press'],
+      steps: [
+        { type: 'media', label: 'OKEII', grid: 3, muted: true, autoplay: true,
+          facts: ['17 press videos', '16 soundbites  ·  1 story', '16:9 and 9:16'],
+          tech: 'OKEII  ·  Oct 29, 2026', items: [
+          { kind: 'video', file: 'press-ashdyn-story.mp4', label: "Ashdyn's Story" },
+          { kind: 'video', file: 'press-literacy-needle.mp4', label: 'Literacy Moves the Needle' },
+          { kind: 'video', file: 'press-superhighway.mp4', label: 'Superhighway vs Back Roads' },
+          { kind: 'video', file: 'press-26-to-95.mp4', label: '26% to 95%' },
+          { kind: 'video', file: 'press-stay-the-course.mp4', label: 'Stay the Course' },
+          { kind: 'video', file: 'press-marathon.mp4', label: 'A Marathon, Not a Miracle' }
+        ] }
+      ] },
+
+    { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'mounted and flapped', 'deployment'],
+      steps: [
+        { type: 'showcase', items: [
+          { name: 'Deployment Board', src: 'https://lab.philipbaker.us/OKEII-SRA-Deployment/#scoreboard/digital',
+            note: 'The deployment package. Every deliverable against the date it has to hit.' },
+          /* landing pages: add  src: 'https://...'  to each when Philip has the links */
+          { name: 'Landing Page 1', note: 'Landing page example. Link to come.' },
+          { name: 'Landing Page 2', note: 'Landing page example. Link to come.' }
+        ] }
+      ] },
+
+    { id: 'org-chart', title: 'Built a Team', sub: 'The Stack vs. The Slop', aliases: ['stack', 'slop', 'org', 'org chart', 'building a team', 'built a team', 'team'],
+      steps: [
+        { type: 'org',
+          top: { name: 'Philip', line: 'Creative director. Final say.' },
+          chief: { name: 'Bill', line: 'Chief of staff · Grokbot' },
+          categories: ['Video production', 'Print production', 'Digital', 'Social', 'Administration', 'Account service'],
+          staff: [
+            { name: 'Koty', line: 'Build' }, { name: 'Corey' }, { name: 'Creative', line: 'Production' },
+            { name: 'EmailBuddy', line: 'Inbox' }, { name: 'Accounting', line: 'Billing' }, { name: 'Admin' }
+          ],
+          models: [
+            { name: 'Claude', line: 'Copy, design, code' }, { name: 'ChatGPT', line: 'Images, concepts' },
+            { name: 'Grok', line: 'Admin' }, { name: 'Runway', line: 'Video' },
+            { name: 'Google AI Studio', line: 'Video' }, { name: 'Kling', line: 'Video' },
+            { name: 'ElevenLabs', line: 'Voice, music' }
+          ],
+          foot: 'Agents propose. Philip decides.' }
+      ] },
+
+    { id: 'stack-vs-slop', title: 'The Stack vs. The Slop', skip: true },
+
+    { id: 'rate-of-change', title: 'The only thing certain is the rate of change.', skip: true },
+
+    { id: 'open-for-business', title: 'Open for Business', aliases: ['open', 'close', 'end'] }
+
+  ]
+};
