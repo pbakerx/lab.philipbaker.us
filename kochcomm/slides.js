@@ -108,7 +108,7 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'custom-everything', title: 'Now we make custom everything.', aliases: ['custom', 'custom everything'],
+    { id: 'custom-everything', title: 'Now we make custom everything.', noTitle: true, aliases: ['custom', 'custom everything'],
       steps: [
         { type: 'showcase', items: [
           { name: 'Ad Builder for Honda Acura', src: 'embeds/leaf-lab/leaves-lab.html',
