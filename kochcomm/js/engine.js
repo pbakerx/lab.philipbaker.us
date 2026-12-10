@@ -77,7 +77,17 @@
         m.muted = true; m.defaultMuted = true; m.setAttribute('muted', '');
         m.playsInline = true; m.setAttribute('playsinline', ''); m.setAttribute('webkit-playsinline', '');
         m.autoplay = true; m.loop = true; m.controls = false; m.preload = 'auto';
-        m.onloadedmetadata = function () { fill(); var p = m.play(); if (p && p.catch) p.catch(function () {}); };
+        m.onloadedmetadata = function () {
+          fill(); var p = m.play(); if (p && p.catch) p.catch(function () {});
+          /* looping and silent; a tap turns this one's sound on (and every other video's off), a second tap mutes it */
+          var snd = el('div', 'snd', '\uD83D\uDD07'); box.appendChild(snd); box.classList.add('tapsound');
+          box.onclick = function (e) {
+            e.stopPropagation();
+            var on = m.muted;
+            Array.prototype.forEach.call(document.querySelectorAll('.slot.tapsound'), function (b) { var v = b.querySelector('video'); if (v) { v.muted = true; } b.classList.remove('loud'); var i = b.querySelector('.snd'); if (i) i.textContent = '\uD83D\uDD07'; });
+            if (on) { m.muted = false; m.volume = 1; var q = m.play(); if (q && q.catch) q.catch(function () {}); box.classList.add('loud'); snd.textContent = '\uD83D\uDD0A'; }
+          };
+        };
       } else {
         m.onloadedmetadata = fill;
       }
