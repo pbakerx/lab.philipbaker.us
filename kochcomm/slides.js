@@ -77,8 +77,8 @@ window.SHOW = {
         /* three spots, muted, each looping while Philip talks. Drop the files into media/ with these exact names. */
         { type: 'media', label: 'Mazzio’s', grid: 3, muted: true, autoplay: true, items: [
           { kind: 'video', file: 'mazzios-cheezzy-spot.mp4', label: 'Cheezzy Bread' },
-          { kind: 'video', file: 'mazzios-spot-2.mp4', label: 'Mazzio’s spot 2' },
-          { kind: 'video', file: 'mazzios-spot-3.mp4', label: 'Mazzio’s spot 3' }
+          { kind: 'video', file: 'mazzios-spot-2.mp4', label: 'Fountain' },
+          { kind: 'video', file: 'mazzios-spot-3.mp4', label: 'Chicken basket' }
         ] }
       ] },
 
