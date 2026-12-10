@@ -133,11 +133,11 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'research', title: 'Proactive Autonomy', noTitle: true,
-      aliases: ['seo', 'search', 'adwords', 'media', 'research', 'proactive autonomy', 'proactive'],
+    { id: 'research', title: 'Agents: proactive, autonomous.', noTitle: true,
+      aliases: ['seo', 'search', 'adwords', 'media', 'research', 'proactive autonomy', 'proactive', 'agents', 'agency data'],
       steps: [
         { type: 'list', big: true, items: [
-          { name: 'Proactive Autonomy', items: [{ name: 'SEO', line: 'Think \u2192 Act \u2192 Observe loop' }, 'AdWords', 'Research'] }
+          { name: 'Agents: proactive, autonomous.', items: ['SEO', 'AdWords', 'Research', 'Agency Data'], foot: 'Think \u2192 Act \u2192 Observe loop' }
         ] }
       ] },
 

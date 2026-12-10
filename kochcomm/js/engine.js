@@ -290,6 +290,7 @@
           });
           d.appendChild(kids);
         }
+        if (it.foot) d.appendChild(el('b', 'foot', it.foot));   /* a bold line under the whole row */
         li.appendChild(d); ol.appendChild(li);
       });
       root.appendChild(ol);

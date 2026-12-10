@@ -231,3 +231,4 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 /* a bold line under one item of a big list (slide 10: SEO) */
 .v-list ol.big .kids li:has(b.sub){flex-direction:column;align-items:flex-start;gap:0}
 .v-list ol.big .kids li b.sub{display:block;margin-top:12px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.v-list ol.big > li:only-child b.foot{display:block;margin-top:34px;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
