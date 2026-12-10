@@ -160,8 +160,8 @@ window.SHOW = {
     { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'mounted and flapped', 'deployment'],
       steps: [
         { type: 'showcase', items: [
-          { name: 'Honda Acura Summer Digital', src: 'embeds/honda-summer/index.html',
-            note: 'The landing page for the Honda and Acura summer display program.' }
+          { name: 'Honda Acura Fall Digital', src: 'embeds/honda-fall/index.html',
+            note: 'The client presentation page for the Honda and Acura fall display ads.' }
         ] }
       ] },
 
