@@ -160,11 +160,8 @@ window.SHOW = {
     { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'mounted and flapped', 'deployment'],
       steps: [
         { type: 'showcase', items: [
-          { name: 'Deployment Board', src: 'https://lab.philipbaker.us/OKEII-SRA-Deployment/#scoreboard/digital',
-            note: 'The deployment package. Every deliverable against the date it has to hit.' },
-          /* landing pages: add  src: 'https://...'  to each when Philip has the links */
-          { name: 'Landing Page 1', note: 'Landing page example. Link to come.' },
-          { name: 'Landing Page 2', note: 'Landing page example. Link to come.' }
+          { name: 'Honda Acura Summer Digital', src: 'embeds/honda-summer/index.html',
+            note: 'The landing page for the Honda and Acura summer display program.' }
         ] }
       ] },
 
