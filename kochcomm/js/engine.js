@@ -216,6 +216,21 @@
       /* big: true  -- the videos as large as the canvas allows, side by side, edge to edge */
       if (v.big) { g.classList.add('big'); g.style.setProperty('--n', v.items.length); }
       root.appendChild(g);
+      /* still:  under each big video, the still it was animated from, small, with an arrow to the spot above */
+      if (v.big && v.items.some(function (it) { return it.still; })) {
+        var st = el('div', 'stills'); st.style.setProperty('--n', v.items.length);
+        v.items.forEach(function (it, i) {
+          var c = el('div', 'still rise'); c.style.setProperty('--i', i + 4);
+          if (it.still) {
+            var im = new Image(); im.alt = (it.stillLabel || 'Start frame'); im.src = MEDIA + it.still; c.appendChild(im);
+            var t = el('div', 'cap'); t.appendChild(el('b', null, it.stillLabel || 'Start frame'));
+            t.appendChild(el('span', null, it.stillNote || 'One still \u2192 the animated spot above'));
+            c.appendChild(t);
+          }
+          st.appendChild(c);
+        });
+        root.appendChild(st);
+      }
     },
 
     showcase: function (root, s, v, scr) {

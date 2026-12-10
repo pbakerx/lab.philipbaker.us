@@ -76,8 +76,8 @@ window.SHOW = {
       steps: [
         /* the spots, muted and looping while Philip talks; tap one for its sound */
         { type: 'media', label: 'Mazzio’s', big: true, muted: true, autoplay: true, items: [
-          { kind: 'video', file: 'mazzios-cheezzy-spot.mp4', label: 'Cheezzy Bread' },
-          { kind: 'video', file: 'mazzios-wings-all-hail.mp4', label: 'All Hail the Wing' }
+          { kind: 'video', file: 'mazzios-cheezzy-spot.mp4', label: 'Cheezzy Bread', still: 'mazzios-cheezzy-start.jpg', stillLabel: 'Start frame', stillNote: 'One still of the bread \u2192 the animated spot above' },
+          { kind: 'video', file: 'mazzios-wings-all-hail.mp4', label: 'All Hail the Wing', still: 'mazzios-wings-start.jpg', stillLabel: 'Start frame', stillNote: 'One still of the wings \u2192 the animated spot above' }
         ] }
       ] },
 
