@@ -227,3 +227,7 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 .v-media .still .cap{display:flex;flex-direction:column;gap:8px;min-width:0}
 .v-media .still .cap b{font-size:30px;font-weight:800;letter-spacing:-.01em;color:var(--ink,#131311)}
 .v-media .still .cap span{font-size:22px;line-height:1.35;opacity:.62}
+
+/* a bold line under one item of a big list (slide 10: SEO) */
+.v-list ol.big .kids li:has(b.sub){flex-direction:column;align-items:flex-start;gap:0}
+.v-list ol.big .kids li b.sub{display:block;margin-top:12px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}

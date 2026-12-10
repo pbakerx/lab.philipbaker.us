@@ -284,7 +284,9 @@
         if (it.items && it.items.length) {
           var kids = el('ul', 'kids');
           it.items.forEach(function (k) {
-            kids.appendChild(el('li', null, typeof k === 'string' ? k : k.name));
+            var kl = el('li', null, typeof k === 'string' ? k : k.name);
+            if (k && k.line) kl.appendChild(el('b', 'sub', k.line));   /* a bold line under one kid */
+            kids.appendChild(kl);
           });
           d.appendChild(kids);
         }
