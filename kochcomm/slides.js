@@ -137,7 +137,7 @@ window.SHOW = {
       aliases: ['seo', 'search', 'adwords', 'media', 'research', 'proactive autonomy', 'proactive', 'agents', 'agency data'],
       steps: [
         { type: 'list', big: true, items: [
-          { name: 'Agents: proactive, autonomous.', items: ['SEO', 'AdWords', 'Research', 'Agency Data'], foot: 'Think \u2192 Act \u2192 Observe loop' }
+          { name: 'Agents: proactive, autonomous.', items: ['SEO', 'AdWords', 'Research', 'Agency Data'], foot: 'Think \u2192 Act \u2192 Observe \u2192 LOOP' }
         ] }
       ] },
 
