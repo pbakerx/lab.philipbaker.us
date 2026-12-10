@@ -74,11 +74,10 @@ window.SHOW = {
 
     { id: 'mazzios', title: 'New Ways to Produce', noTitle: true, aliases: ['mazzios', 'mazzio', 'new ways to produce', 'produce', 'spots'],
       steps: [
-        /* three spots, muted, each looping while Philip talks. Drop the files into media/ with these exact names. */
-        { type: 'media', label: 'Mazzio’s', grid: 3, muted: true, autoplay: true, items: [
+        /* the spots, muted and looping while Philip talks; tap one for its sound */
+        { type: 'media', label: 'Mazzio’s', big: true, muted: true, autoplay: true, items: [
           { kind: 'video', file: 'mazzios-cheezzy-spot.mp4', label: 'Cheezzy Bread' },
-          { kind: 'video', file: 'mazzios-spot-2.mp4', label: 'Fountain' },
-          { kind: 'video', file: 'mazzios-spot-3.mp4', label: 'Chicken basket' }
+          { kind: 'video', file: 'mazzios-wings-all-hail.mp4', label: 'All Hail the Wing' }
         ] }
       ] },
 

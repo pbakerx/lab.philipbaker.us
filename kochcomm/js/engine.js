@@ -213,6 +213,8 @@
         }
         if (f && v.factsSide) { f.style.top = '336px'; f.style.right = 'auto'; f.style.left = (140 + parseInt(g.style.width, 10) + 70) + 'px'; f.style.width = '360px'; f.classList.add('side'); }
       }
+      /* big: true  -- the videos as large as the canvas allows, side by side, edge to edge */
+      if (v.big) { g.classList.add('big'); g.style.setProperty('--n', v.items.length); }
       root.appendChild(g);
     },
 
