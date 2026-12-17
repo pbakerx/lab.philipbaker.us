@@ -162,6 +162,14 @@ window.SHOW = {
         ] }
       ] },
 
+    { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'honda fall board', 'fall digital'],
+      steps: [
+        { type: 'showcase', items: [
+          { name: 'Honda Acura Fall Digital', src: 'embeds/honda-fall/index.html',
+            note: 'The client presentation page for the Honda and Acura fall display ads.' }
+        ] }
+      ] },
+
     { id: 'recent-examples', title: 'The brain.', pre: 'One source of truth + AI and human collaboration:', aliases: ['the brain', 'source of truth', 'collaboration', 'working from the phone', 'working', 'recent', 'recent examples', 'phone', 'phone it in', 'call', 'call the office', 'office'] },
 
     { id: 'agency-brain', title: 'The Agency Brain.', noTitle: true, aliases: ['agency brain', 'how it works', 'brain diagram'],
@@ -204,14 +212,6 @@ window.SHOW = {
         { type: 'showcase', items: [
           { name: 'Custom Landing Page Presentations', src: 'https://lab.philipbaker.us/OKEII-SRA-Deployment/#scoreboard/digital',
             note: 'The deployment package. Every deliverable against the date it has to hit.' }
-        ] }
-      ] },
-
-    { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'honda fall board', 'fall digital'],
-      steps: [
-        { type: 'showcase', items: [
-          { name: 'Honda Acura Fall Digital', src: 'embeds/honda-fall/index.html',
-            note: 'The client presentation page for the Honda and Acura fall display ads.' }
         ] }
       ] },
 
