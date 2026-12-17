@@ -343,6 +343,32 @@
       });
     },
 
+    /* flow: a few plain steps left to right, and one line back underneath ("it learns") */
+    flow: function (root, s, v) {
+      root.classList.add('v-diagram'); root.classList.add('v-flow');
+      root.appendChild(metaRow(s));
+      root.appendChild(head(s, v.label, v.title));
+      var svg = svgEl('svg'); svg.setAttribute('viewBox', '0 0 1920 1080'); root.appendChild(svg);
+      var k = 0;
+      function line(d, cls) { var p = svgEl('path'); p.setAttribute('d', d); p.setAttribute('pathLength', 1); if (cls) p.setAttribute('class', cls); p.style.setProperty('--i', k++); svg.appendChild(p); }
+      var n = v.steps.length, L = 140, W = 1640, gap = 70, cw = (W - gap * (n - 1)) / n, top = 360, ch = 330, mid = top + ch / 2;
+      v.steps.forEach(function (st, i) {
+        var x = L + i * (cw + gap);
+        var c = el('div', 'fcard rise' + (st.hero ? ' hero' : ''));
+        c.style.left = x + 'px'; c.style.top = top + 'px'; c.style.width = cw + 'px'; c.style.height = ch + 'px'; c.style.setProperty('--i', i * .7 + 1);
+        c.appendChild(el('i', null, String(i + 1).padStart(2, '0')));
+        c.appendChild(el('b', null, st.name));
+        if (st.line) c.appendChild(el('span', null, st.line));
+        root.appendChild(c);
+        if (i < n - 1) { var ax = x + cw + 12, bx = x + cw + gap - 12; line('M' + ax + ' ' + mid + ' H' + bx + ' M' + (bx - 10) + ' ' + (mid - 8) + ' L' + bx + ' ' + mid + ' L' + (bx - 10) + ' ' + (mid + 8)); }
+      });
+      if (v.back) {
+        var x1 = L + cw / 2, x5 = L + (n - 1) * (cw + gap) + cw / 2, by = top + ch + 110, b0 = top + ch + 14;
+        line('M' + x5 + ' ' + b0 + ' V' + (by - 24) + ' Q' + x5 + ' ' + by + ' ' + (x5 - 24) + ' ' + by + ' H' + (x1 + 24) + ' Q' + x1 + ' ' + by + ' ' + x1 + ' ' + (by - 24) + ' V' + b0 + ' M' + (x1 - 10) + ' ' + (b0 + 12) + ' L' + x1 + ' ' + b0 + ' L' + (x1 + 10) + ' ' + (b0 + 12), 'hot');
+        var bl = el('div', 'fback fade', v.back); bl.style.top = (by + 52) + 'px'; root.appendChild(bl);
+      }
+    },
+
     org: function (root, s, v) {
       root.classList.add('v-diagram');
       root.appendChild(metaRow(s));

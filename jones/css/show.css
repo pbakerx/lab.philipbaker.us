@@ -246,3 +246,15 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 .v-media .mores::before{content:'More spots';font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
 .v-media a.more{font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;border:1.5px solid var(--hair);border-radius:999px;padding:10px 22px}
 .v-media a.more:hover{background:var(--ink);color:var(--bg,#f1ebe0)}
+
+/* flow: plain steps left to right, one line back underneath */
+.v-flow .fcard{position:absolute;box-sizing:border-box;border:1.5px solid var(--hair);border-radius:22px;background:rgba(255,253,247,.5);padding:30px 30px 28px;display:flex;flex-direction:column}
+.v-flow .fcard i{font-style:normal;font-size:20px;font-weight:700;color:var(--soft);letter-spacing:.02em}
+.v-flow .fcard b{display:block;margin-top:auto;font-size:42px;font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.v-flow .fcard span{display:block;margin-top:16px;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--soft)}
+.v-flow .fcard.hero{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.v-flow .fcard.hero i,.v-flow .fcard.hero span{color:rgba(242,235,221,.62)}
+.v-diagram svg path.hot{stroke:var(--hot);opacity:.9;stroke-width:2.4}
+.v-flow .fback{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;pointer-events:none}
+.v-flow .fback{font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--hot)}
+.v-flow .fback::before{content:'';display:inline-block}
