@@ -104,7 +104,8 @@ window.SHOW = {
           { kind: 'image', file: 'okeii-grid-9.jpg', label: "Help strengthen Oklahoma's reading laws" }
         ] },
         /* the featured spot: Clock is Ticking :30 (also at https://youtu.be/r69Oh1n2YkQ), played from the deck with sound */
-        { type: 'media', label: 'OKEII · Clock is Ticking :30', feature: true, items: [
+        { type: 'media', label: 'OKEII · Clock is Ticking :30', feature: true,
+          more: [{ label: 'The Scoreboard :30', href: 'https://youtu.be/cqssXXMsFuo' }, { label: 'They’re Leaving Us', href: 'https://youtu.be/bMLESaKnZrg' }], items: [
           { kind: 'video', file: 'okeii-clock-is-ticking.mp4', poster: 'okeii-clock-is-ticking.jpg', label: 'Clock is Ticking :30' }
         ] }
       ] },

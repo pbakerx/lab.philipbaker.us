@@ -239,6 +239,10 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 .v-media .slots.phones .slot img{width:100%;height:100%;object-fit:cover}
 
 /* one featured spot, big and centred */
-.v-media .slots.feature{left:320px;right:320px;top:290px;bottom:auto;display:block}
+.v-media .slots.feature{left:140px;right:500px;top:290px;bottom:auto;display:block}
 .v-media .slots.feature .slot{aspect-ratio:16/9;width:100%}
 .v-media .slots.feature .slot video{width:100%;height:100%;object-fit:contain;background:#000}
+.v-media .mores{position:absolute;left:1460px;right:60px;top:290px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;z-index:3}
+.v-media .mores::before{content:'More spots';font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.v-media a.more{font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;border:1.5px solid var(--hair);border-radius:999px;padding:10px 22px}
+.v-media a.more:hover{background:var(--ink);color:var(--bg,#f1ebe0)}

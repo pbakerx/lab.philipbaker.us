@@ -217,7 +217,12 @@
       /* big: true  -- the videos as large as the canvas allows, side by side, edge to edge */
       if (v.big) { g.classList.add('big'); g.style.setProperty('--n', v.items.length); }
       if (v.phones) g.classList.add('phones');
-      if (v.feature) g.classList.add('feature');   /* feature: true -- one spot, big and centred, with its own controls and sound */   /* phones: true -- tall phone screenshots side by side, as tall as the canvas allows */
+      if (v.feature) { g.classList.add('feature'); g.style.left = ''; g.style.right = ''; }   /* feature: true -- one spot, big and centred, with its own controls and sound */   /* phones: true -- tall phone screenshots side by side, as tall as the canvas allows */
+      if (v.more) {   /* optional extra spots, each opened in its own tab */
+        var mw = el('div', 'mores fade');
+        [].concat(v.more).forEach(function (m) { var mo = el('a', 'more', m.label + ' \u2197'); mo.href = m.href; mo.target = '_blank'; mo.rel = 'noopener'; mw.appendChild(mo); });
+        root.appendChild(mw);
+      }
       root.appendChild(g);
       /* still:  under each big video, the still it was animated from, small, with an arrow to the spot above */
       if (v.big && v.items.some(function (it) { return it.still; })) {
