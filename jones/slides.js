@@ -137,6 +137,14 @@ window.SHOW = {
         ] }
       ] },
 
+    { id: 'creative-presentation', title: 'Creative Presentation', noTitle: true, aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'honda fall board', 'fall digital'],
+      steps: [
+        { type: 'showcase', items: [
+          { name: 'Honda Acura Fall Digital', src: 'embeds/honda-fall/index.html',
+            note: 'The client presentation page for the Honda and Acura fall display ads.' }
+        ] }
+      ] },
+
     { id: 'app-development', title: 'App and Web Development', noTitle: true, aliases: ['apps'],
       steps: [
         { type: 'icons', items: [
@@ -159,14 +167,6 @@ window.SHOW = {
       steps: [
         { type: 'list', big: true, items: [
           { name: 'Agents: proactive, autonomous.', items: ['SEO', 'GEO / Citation', 'AdWords', 'Research', 'Agency Data'], foot: 'Think \u2192 Act \u2192 Observe \u2192 LOOP' }
-        ] }
-      ] },
-
-    { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'honda fall board', 'fall digital'],
-      steps: [
-        { type: 'showcase', items: [
-          { name: 'Honda Acura Fall Digital', src: 'embeds/honda-fall/index.html',
-            note: 'The client presentation page for the Honda and Acura fall display ads.' }
         ] }
       ] },
 
