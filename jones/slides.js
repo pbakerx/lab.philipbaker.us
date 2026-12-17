@@ -167,11 +167,11 @@ window.SHOW = {
     { id: 'agency-brain', title: 'The Agency Brain.', noTitle: true, aliases: ['agency brain', 'how it works', 'brain diagram'],
       steps: [
         { type: 'flow', label: 'How it works', steps: [
-          { name: 'Everything we know', line: 'Clients, money, media, past work. In one place.' },
-          { name: 'How we work', line: 'Each client’s voice. Our rules.' },
-          { name: 'One shared brain', line: 'The whole team asks the same brain.', hero: true },
-          { name: 'The work', line: 'Drafts, ads, reports. Filed by client.' },
-          { name: 'Out the door', line: 'Every channel. A person signs off.' }
+          { name: 'Everything we know', who: 'AI', line: 'Clients, money, media, past work. In one place.' },
+          { name: 'How we work', who: 'People', line: 'Each client’s voice. Our rules.' },
+          { name: 'One shared brain', who: 'AI', line: 'The whole team asks the same brain.', hero: true },
+          { name: 'The work', who: 'AI + people', line: 'AI drafts. People finish. Filed by client.' },
+          { name: 'Out the door', who: 'AI + people', line: 'Every channel. A person signs off.' }
         ], back: 'Every finished job makes it smarter.' }
       ] },
 

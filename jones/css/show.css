@@ -258,3 +258,6 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 .v-flow .fback{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;pointer-events:none}
 .v-flow .fback{font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--hot)}
 .v-flow .fback::before{content:'';display:inline-block}
+.v-flow .fcard .ftop{display:flex;justify-content:space-between;align-items:baseline}
+.v-flow .fcard .ftop em{font-style:normal;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);opacity:.8}
+.v-flow .fcard.hero .ftop em{color:rgba(242,235,221,.62)}

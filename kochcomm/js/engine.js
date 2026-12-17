@@ -356,7 +356,9 @@
         var x = L + i * (cw + gap);
         var c = el('div', 'fcard rise' + (st.hero ? ' hero' : ''));
         c.style.left = x + 'px'; c.style.top = top + 'px'; c.style.width = cw + 'px'; c.style.height = ch + 'px'; c.style.setProperty('--i', i * .7 + 1);
-        c.appendChild(el('i', null, String(i + 1).padStart(2, '0')));
+        var top_ = el('div', 'ftop'); top_.appendChild(el('i', null, String(i + 1).padStart(2, '0')));
+        if (st.who) top_.appendChild(el('em', null, st.who));   /* who does this step: AI, a person, or both */
+        c.appendChild(top_);
         c.appendChild(el('b', null, st.name));
         if (st.line) c.appendChild(el('span', null, st.line));
         root.appendChild(c);
