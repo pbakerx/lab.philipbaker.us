@@ -188,8 +188,7 @@ window.SHOW = {
         /* Philip's phone, Dec 16 2026. Money figures, invoice numbers, the tax line and a client contact are blurred: this repo is public. */
         { type: 'media', label: 'Command center for every business, project, and loose end', phones: true, items: [
           { kind: 'image', file: 'second-brain-dashboard.jpg', label: 'The dashboard' },
-          { kind: 'image', file: 'second-brain-focus.jpg', label: 'Today’s Focus, rewritten every morning at 7' },
-          { kind: 'image', file: 'second-brain-today.jpg', label: 'Today' }
+          { kind: 'image', file: 'second-brain-focus.jpg', label: 'Today’s Focus, rewritten every morning at 7' }
         ] }
       ] },
 
