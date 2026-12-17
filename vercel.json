@@ -308,6 +308,16 @@
       "source": "/gpt/:path+",
       "destination": "/GPT/:path+",
       "permanent": true
+    },
+    {
+      "source": "/jones/worksheet",
+      "destination": "/jones/worksheet/Jones-Strategies-Discovery-Worksheet.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/jones/worksheet/",
+      "destination": "/jones/worksheet/Jones-Strategies-Discovery-Worksheet.pdf",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -359,6 +369,23 @@
         {
           "key": "Cache-Control",
           "value": "no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/jones/worksheet/Jones-Strategies-Discovery-Worksheet.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

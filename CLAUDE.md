@@ -643,6 +643,19 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     will end this.
   - Logs to `~/Library/Logs/PlainPaste.log` (unified log is useless for ad-hoc apps).
     Scriptable scrub: `notifyutil -p us.philipbaker.plainpaste.scrub`.
+- **/jones/worksheet** — the Jones Strategies Discovery Worksheet (PDF), handed out by
+  URL ahead of the on-site visit. The file is
+  `jones/worksheet/Jones-Strategies-Discovery-Worksheet.pdf`. `/jones/worksheet` and
+  `/jones/worksheet/` are exact `vercel.json` redirects (307) to that file, with
+  `Content-Disposition: inline`, so the browser's own PDF viewer opens every page.
+  An iframe wrapper is the wrong shape here: iOS Safari paints only page 1 of a PDF
+  inside an iframe. `jones/worksheet/index.html` is only a noindex fallback for a
+  direct hit on that file or a static server that ignores `vercel.json` — the
+  redirects run before the filesystem, so the two pretty URLs never return it.
+  **Not on the root index and not in `sitemap.xml`.** The Jones PR show at `/jones`
+  is a different page. Do not edit `jones/index.html`, `jones/slides.js`, `jones/css/`,
+  or `jones/js/` to publish this file, and do not widen those two redirect sources —
+  they must not match `/jones` or `/jones/`.
 - **/AcrobatAnt-HNDACR-Fall-Digital** — **unlisted client link** for AcrobatAnt: the
   Honda × Acura Fall 2026 seasonal HTML5 display ads, presented for client review.
   12 ads (HND/ACR × Creative A "Passport" / B "Fall Rush" × 728×90, 160×600, 320×50), six
