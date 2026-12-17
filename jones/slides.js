@@ -203,6 +203,8 @@ window.SHOW = {
       steps: [
         { type: 'org',
           top: { name: 'Philip', line: 'Creative director. Final say.' },
+          tops: [{ name: 'Philip', line: 'Creative director. Final say.' }, { name: 'Rebecca' }],
+          topsLabel: 'Co-humans',
           chief: { name: 'Bill', line: 'Chief of staff · Grokbot' },
           categories: ['Video production', 'Print production', 'Digital', 'Social', 'Administration', 'Account service'],
           staff: [

@@ -348,8 +348,14 @@
         if (from == null) line('M' + (210 + span * .5) + ' ' + (y - 70) + ' H' + (210 + span * (n - .5)));
         arr.forEach(function (o, i) { var x = 210 + span * (i + .5); line(from == null ? 'M' + x + ' ' + (y - 70) + ' V' + (y - 44) : 'M960 ' + from + ' C960 ' + (from + 70) + ' ' + x + ' ' + (y - 110) + ' ' + x + ' ' + (y - 44)); node(cls, o, x, y, i0 + i * .6); });
       }
-      node('pill', v.top, 960, 215, 0);
-      line('M960 262 V352');
+      if (v.tops && v.tops.length > 1) {   /* two or more people side by side at the top, joining above the chief */
+        var tn = v.tops.length, tgap = 400;
+        v.tops.forEach(function (o, i) { var x = 960 + (i - (tn - 1) / 2) * tgap; node('pill', o, x, 215, i * .4); line('M' + x + ' 262 C' + x + ' 320 960 300 960 352'); });
+        if (v.topsLabel) { var tl = el('div', 'rowlabel fade', v.topsLabel); tl.style.top = '215px'; root.appendChild(tl); }
+      } else {
+        node('pill', v.top, 960, 215, 0);
+        line('M960 262 V352');
+      }
       node('pill', v.chief, 960, 400, 2);
       row(v.staff, 620, 'box', 447, 4);
       line('M960 664 V780'); row(v.models, 850, 'plain', null, 8);
