@@ -39,7 +39,7 @@
 
 window.SHOW = {
   name: 'Jones PR',
-  date: 'Nov 20, 2026',
+  date: 'Dec 17, 2026',
 
   /* The remote agent's line. Change "room" here AND in api/jonesshow.js together. */
   remote: { on: true, room: 'jones-pr-7f3k9q2x' },
