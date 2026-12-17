@@ -183,7 +183,7 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'mounted-flapped', title: 'Mounted & Flapped', aliases: ['mounted and flapped', 'deployment'],
+    { id: 'mounted-flapped', skip: true, title: 'Mounted & Flapped', aliases: ['mounted and flapped', 'deployment'],
       steps: [
         { type: 'showcase', items: [
           { name: 'Custom Landing Page Presentations', src: 'https://lab.philipbaker.us/OKEII-SRA-Deployment/#scoreboard/digital',
