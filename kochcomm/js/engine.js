@@ -104,6 +104,7 @@
     title: function (root, s) {
       root.appendChild(metaRow(s));
       var t = el('div', 't');
+      if (s.pre) t.appendChild(el('p', 'pre rise', s.pre));   /* a smaller grey line above the headline */
       var h = el('h1', 'rise' + (s.title.length > 17 ? ' long' : ''), s.title); t.appendChild(h);
       if (s.sub) { var p = el('p', 'sub rise', s.sub); p.style.setProperty('--i', 3); t.appendChild(p); }
       root.appendChild(t);
