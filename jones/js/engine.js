@@ -361,6 +361,7 @@
         c.appendChild(top_);
         c.appendChild(el('b', null, st.name));
         if (st.line) c.appendChild(el('span', null, st.line));
+        if (st.note) c.appendChild(el('small', null, st.note));   /* a quieter second line */
         root.appendChild(c);
         if (i < n - 1) { var ax = x + cw + 12, bx = x + cw + gap - 12; line('M' + ax + ' ' + mid + ' H' + bx + ' M' + (bx - 10) + ' ' + (mid - 8) + ' L' + bx + ' ' + mid + ' L' + (bx - 10) + ' ' + (mid + 8)); }
       });
