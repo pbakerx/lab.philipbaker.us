@@ -222,7 +222,7 @@ window.SHOW = {
             { name: 'Google AI Studio', line: 'Video' }, { name: 'Kling', line: 'Video' },
             { name: 'ElevenLabs', line: 'Voice, music' }
           ],
-          foot: 'Agents propose. Philip decides.' }
+          foot: 'Agents propose. Philip and Rebecca decide.' }
       ] },
 
     { id: 'stack-vs-slop', title: 'The Stack vs. The Slop', skip: true },
