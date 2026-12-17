@@ -102,6 +102,10 @@ window.SHOW = {
           { kind: 'image', file: 'okeii-grid-7.jpg', label: '1-in-6, with speaker' },
           { kind: 'image', file: 'okeii-grid-8.jpg', label: 'Think critically and creatively' },
           { kind: 'image', file: 'okeii-grid-9.jpg', label: "Help strengthen Oklahoma's reading laws" }
+        ] },
+        /* the featured spot: Clock is Ticking :30 (also at https://youtu.be/r69Oh1n2YkQ), played from the deck with sound */
+        { type: 'media', label: 'OKEII · Clock is Ticking :30', feature: true, items: [
+          { kind: 'video', file: 'okeii-clock-is-ticking.mp4', poster: 'okeii-clock-is-ticking.jpg', label: 'Clock is Ticking :30' }
         ] }
       ] },
 

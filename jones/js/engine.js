@@ -72,6 +72,7 @@
     else {
       m = document.createElement(kind === 'audio' ? 'audio' : 'video');
       m.controls = true; m.preload = 'metadata'; m.playsInline = true;
+      if (item.poster) m.poster = MEDIA + item.poster;
       opt = opt || {};
       if (kind === 'video' && (item.muted || item.autoplay || opt.muted || opt.autoplay)) {
         m.muted = true; m.defaultMuted = true; m.setAttribute('muted', '');
@@ -215,7 +216,8 @@
       }
       /* big: true  -- the videos as large as the canvas allows, side by side, edge to edge */
       if (v.big) { g.classList.add('big'); g.style.setProperty('--n', v.items.length); }
-      if (v.phones) g.classList.add('phones');   /* phones: true -- tall phone screenshots side by side, as tall as the canvas allows */
+      if (v.phones) g.classList.add('phones');
+      if (v.feature) g.classList.add('feature');   /* feature: true -- one spot, big and centred, with its own controls and sound */   /* phones: true -- tall phone screenshots side by side, as tall as the canvas allows */
       root.appendChild(g);
       /* still:  under each big video, the still it was animated from, small, with an arrow to the spot above */
       if (v.big && v.items.some(function (it) { return it.still; })) {
