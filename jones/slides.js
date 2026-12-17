@@ -162,7 +162,7 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'recent-examples', title: 'Working from the Phone', aliases: ['working from the phone', 'working', 'recent', 'recent examples', 'phone', 'phone it in', 'call', 'call the office', 'office'] },
+    { id: 'recent-examples', title: 'One source of truth + AI and human collaboration: the brain.', aliases: ['the brain', 'source of truth', 'collaboration', 'working from the phone', 'working', 'recent', 'recent examples', 'phone', 'phone it in', 'call', 'call the office', 'office'] },
 
     { id: 'agency-brain', title: 'The Agency Brain.', noTitle: true, aliases: ['agency brain', 'how it works', 'brain diagram'],
       steps: [
