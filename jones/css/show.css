@@ -266,3 +266,8 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 /* a smaller grey line above a title-slide headline */
 .t .pre{font-size:72px;font-weight:800;letter-spacing:-.045em;line-height:1.02;color:var(--soft);margin-bottom:34px;max-width:1500px;text-wrap:balance}
 .v-media .mores.under{right:auto;width:420px}
+/* a spot playing in place of the collage */
+.v-media .slots .swap{position:absolute;inset:0;background:#000;z-index:2;border-radius:5px;overflow:hidden}
+.v-media .slots .swap video,.v-media .slots .swap iframe{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}
+.v-media a.more i{font-style:normal;font-size:.7em;margin-right:10px;position:relative;top:-1px}
+.v-media a.more.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}

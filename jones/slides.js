@@ -92,7 +92,10 @@ window.SHOW = {
     { id: 'okeii', title: 'Comprehensive Campaign Production', noTitle: true, aliases: ['okeii', 'oklahoma education impact initiative', 'campaign', 'campaign production'],
       steps: [
         { type: 'media', label: 'OKEII', grid: 3, link: 'https://youtu.be/AcRRiqcDmBk?si=0UYyF2UDx6M2mj9j', factsSide: true,
-          more: [{ label: 'The Scoreboard :30', href: 'https://youtu.be/cqssXXMsFuo' }, { label: 'They’re Leaving Us', href: 'https://youtu.be/bMLESaKnZrg' }, { label: 'Help Us :30', href: 'https://youtu.be/AcRRiqcDmBk' }],
+          more: [   /* each plays in place of the collage; tap the lit one again for the collage */
+            { label: 'The Scoreboard :30', youtube: 'cqssXXMsFuo', href: 'https://youtu.be/cqssXXMsFuo' },
+            { label: 'They’re Leaving Us', file: 'okeii-theyre-leaving-us.mp4', href: 'https://youtu.be/bMLESaKnZrg' },
+            { label: 'Help Us :30', file: 'okeii-help-us.mp4', href: 'https://youtu.be/AcRRiqcDmBk' }],
           facts: ['Mixed media.', 'Video production.', 'Audio production.', 'Voice talent.', 'On-camera talent.'], items: [
           { kind: 'image', file: 'okeii-grid-1.jpg', label: 'OK 50th in public education' },
           { kind: 'image', file: 'okeii-grid-2.jpg', label: 'The Strong Readers Act' },

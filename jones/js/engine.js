@@ -221,7 +221,34 @@
       if (v.feature) { g.classList.add('feature'); g.style.left = ''; g.style.right = ''; }   /* feature: true -- one spot, big and centred, with its own controls and sound */   /* phones: true -- tall phone screenshots side by side, as tall as the canvas allows */
       if (v.more) {   /* optional extra spots, each opened in its own tab */
         var mw = el('div', 'mores fade');
-        [].concat(v.more).forEach(function (m) { var mo = el('a', 'more', m.label + ' \u2197'); mo.href = m.href; mo.target = '_blank'; mo.rel = 'noopener'; mw.appendChild(mo); });
+        /* a spot with a file or a YouTube id plays in place of the slots (tap again to put them back);
+           one with only an href opens in its own tab */
+        var swapOn = null, swapEl = null, keepHref = g.getAttribute('href');
+        function unswap() {
+          if (swapEl) swapEl.remove(); swapEl = null;
+          Array.prototype.forEach.call(g.children, function (c) { c.style.visibility = ''; });
+          if (keepHref) g.setAttribute('href', keepHref); g.style.height = '';
+          if (swapOn) swapOn.classList.remove('on'); swapOn = null;
+        }
+        [].concat(v.more).forEach(function (m) {
+          var plays = m.file || m.youtube;
+          var mo = el('a', 'more', m.label + (plays ? '' : ' \u2197'));
+          if (plays) {
+            mo.insertBefore(el('i', null, '\u25B6'), mo.firstChild);
+            mo.href = m.href || '#';
+            mo.onclick = function (e) {
+              e.preventDefault(); e.stopPropagation();
+              var again = swapOn === mo; unswap(); if (again) return;
+              g.style.height = g.offsetHeight + 'px'; g.removeAttribute('href');
+              Array.prototype.forEach.call(g.children, function (c) { c.style.visibility = 'hidden'; });
+              var box = el('div', 'swap');
+              if (m.file) { var vd = document.createElement('video'); vd.src = MEDIA + m.file; vd.controls = true; vd.autoplay = true; vd.playsInline = true; box.appendChild(vd); var q = vd.play(); if (q && q.catch) q.catch(function () {}); }
+              else { var fr = el('iframe'); fr.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; fr.allowFullscreen = true; fr.src = 'https://www.youtube-nocookie.com/embed/' + m.youtube + '?autoplay=1&rel=0&modestbranding=1&playsinline=1'; box.appendChild(fr); }
+              g.appendChild(box); swapEl = box; swapOn = mo; mo.classList.add('on');
+            };
+          } else { mo.href = m.href; mo.target = '_blank'; mo.rel = 'noopener'; }
+          mw.appendChild(mo);
+        });
         root.appendChild(mw);
         if (f && v.factsSide) {   /* sit the buttons under the side list of facts */
           mw.classList.add('under'); mw.style.left = f.style.left;
