@@ -72,7 +72,7 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'mazzios', title: 'New Ways to Produce', noTitle: true, aliases: ['mazzios', 'mazzio', 'new ways to produce', 'produce'],
+    { id: 'mazzios', title: 'New Ways to Produce', noTitle: true, aliases: ['mazzios', 'mazzio', 'new ways to produce', 'produce', 'spots', 'wings'],
       steps: [
         { type: 'media', label: 'Cheezzy Bread', grid: 3, items: [
           { kind: 'image', file: 'mazzios-cheezzy-1.jpg', label: 'Turn up the Cheezzy' },
@@ -81,6 +81,11 @@ window.SHOW = {
           { kind: 'image', file: 'mazzios-cheezzy-4.jpg', label: 'Cheezzy close-up' },
           { kind: 'image', file: 'mazzios-cheezzy-5.jpg', label: 'Badge centered' },
           { kind: 'image', file: 'mazzios-cheezzy-6.jpg', label: 'Mazzio’s end card' }
+        ] },
+        /* from the Koch Comm show: the spots, muted and looping, each over the still it was animated from; tap one for its sound */
+        { type: 'media', label: 'Mazzio’s', big: true, muted: true, autoplay: true, items: [
+          { kind: 'video', file: 'mazzios-cheezzy-spot.mp4', label: 'Cheezzy Bread', still: 'mazzios-cheezzy-still.jpg', stillLabel: 'Still image', stillNote: 'One still of the bread, animated into the spot above' },
+          { kind: 'video', file: 'mazzios-wings-all-hail.mp4', label: 'All Hail the Wing', still: 'mazzios-wing-still.png', stillLabel: 'Still image', stillNote: 'One wing photo, animated into the spot above' }
         ] }
       ] },
 
@@ -119,6 +124,14 @@ window.SHOW = {
         ] }
       ] },
 
+    { id: 'custom-everything', title: 'Now we make custom everything.', noTitle: true, aliases: ['custom', 'custom everything'],
+      steps: [
+        { type: 'showcase', items: [
+          { name: 'Ad Builder for Honda Acura', src: 'embeds/leaf-lab/leaves-lab.html',
+            note: 'Built for the Honda and Acura fall work.' }
+        ] }
+      ] },
+
     { id: 'app-development', title: 'App and Web Development', noTitle: true, aliases: ['apps'],
       steps: [
         { type: 'icons', items: [
@@ -136,19 +149,11 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'research', title: 'Proactive Autonomy', noTitle: true,
-      aliases: ['seo', 'search', 'adwords', 'media', 'research', 'proactive autonomy', 'proactive'],
+    { id: 'research', title: 'Agents: proactive, autonomous.', noTitle: true,
+      aliases: ['seo', 'search', 'adwords', 'media', 'research', 'proactive autonomy', 'proactive', 'agents', 'agency data', 'geo', 'citation'],
       steps: [
         { type: 'list', big: true, items: [
-          { name: 'Proactive Autonomy', items: ['SEO', 'AdWords', 'Research'] }
-        ] }
-      ] },
-
-    { id: 'custom-everything', title: 'Now we make custom everything.', aliases: ['custom', 'custom everything'],
-      steps: [
-        { type: 'showcase', items: [
-          { name: 'Ad Builder for Honda Acura', src: 'embeds/leaf-lab/leaves-lab.html',
-            note: 'Built for the Honda and Acura fall work.' }
+          { name: 'Agents: proactive, autonomous.', items: ['SEO', 'GEO / Citation', 'AdWords', 'Research', 'Agency Data'], foot: 'Think \u2192 Act \u2192 Observe \u2192 LOOP' }
         ] }
       ] },
 
@@ -173,6 +178,14 @@ window.SHOW = {
         { type: 'showcase', items: [
           { name: 'Custom Landing Page Presentations', src: 'https://lab.philipbaker.us/OKEII-SRA-Deployment/#scoreboard/digital',
             note: 'The deployment package. Every deliverable against the date it has to hit.' }
+        ] }
+      ] },
+
+    { id: 'creative-presentation', title: 'Creative Presentation', aliases: ['creative presentation', 'presentation', 'landing pages', 'landing', 'honda fall board', 'fall digital'],
+      steps: [
+        { type: 'showcase', items: [
+          { name: 'Honda Acura Fall Digital', src: 'embeds/honda-fall/index.html',
+            note: 'The client presentation page for the Honda and Acura fall display ads.' }
         ] }
       ] },
 

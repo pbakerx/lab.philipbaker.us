@@ -77,7 +77,17 @@
         m.muted = true; m.defaultMuted = true; m.setAttribute('muted', '');
         m.playsInline = true; m.setAttribute('playsinline', ''); m.setAttribute('webkit-playsinline', '');
         m.autoplay = true; m.loop = true; m.controls = false; m.preload = 'auto';
-        m.onloadedmetadata = function () { fill(); var p = m.play(); if (p && p.catch) p.catch(function () {}); };
+        m.onloadedmetadata = function () {
+          fill(); var p = m.play(); if (p && p.catch) p.catch(function () {});
+          /* looping and silent; a tap turns this one's sound on (and every other video's off), a second tap mutes it */
+          var snd = el('div', 'snd', '\uD83D\uDD07'); box.appendChild(snd); box.classList.add('tapsound');
+          box.onclick = function (e) {
+            e.stopPropagation();
+            var on = m.muted;
+            Array.prototype.forEach.call(document.querySelectorAll('.slot.tapsound'), function (b) { var v = b.querySelector('video'); if (v) { v.muted = true; } b.classList.remove('loud'); var i = b.querySelector('.snd'); if (i) i.textContent = '\uD83D\uDD07'; });
+            if (on) { m.muted = false; m.volume = 1; var q = m.play(); if (q && q.catch) q.catch(function () {}); box.classList.add('loud'); snd.textContent = '\uD83D\uDD0A'; }
+          };
+        };
       } else {
         m.onloadedmetadata = fill;
       }
@@ -203,7 +213,24 @@
         }
         if (f && v.factsSide) { f.style.top = '336px'; f.style.right = 'auto'; f.style.left = (140 + parseInt(g.style.width, 10) + 70) + 'px'; f.style.width = '360px'; f.classList.add('side'); }
       }
+      /* big: true  -- the videos as large as the canvas allows, side by side, edge to edge */
+      if (v.big) { g.classList.add('big'); g.style.setProperty('--n', v.items.length); }
       root.appendChild(g);
+      /* still:  under each big video, the still it was animated from, small, with an arrow to the spot above */
+      if (v.big && v.items.some(function (it) { return it.still; })) {
+        var st = el('div', 'stills'); st.style.setProperty('--n', v.items.length);
+        v.items.forEach(function (it, i) {
+          var c = el('div', 'still rise'); c.style.setProperty('--i', i + 4);
+          if (it.still) {
+            var im = new Image(); im.alt = (it.stillLabel || 'Start frame'); im.src = MEDIA + it.still; c.appendChild(im);
+            var t = el('div', 'cap'); t.appendChild(el('b', null, it.stillLabel || 'Start frame'));
+            t.appendChild(el('span', null, it.stillNote || 'One still \u2192 the animated spot above'));
+            c.appendChild(t);
+          }
+          st.appendChild(c);
+        });
+        root.appendChild(st);
+      }
     },
 
     showcase: function (root, s, v, scr) {
@@ -257,10 +284,13 @@
         if (it.items && it.items.length) {
           var kids = el('ul', 'kids');
           it.items.forEach(function (k) {
-            kids.appendChild(el('li', null, typeof k === 'string' ? k : k.name));
+            var kl = el('li', null, typeof k === 'string' ? k : k.name);
+            if (k && k.line) kl.appendChild(el('b', 'sub', k.line));   /* a bold line under one kid */
+            kids.appendChild(kl);
           });
           d.appendChild(kids);
         }
+        if (it.foot) d.appendChild(el('b', 'foot', it.foot));   /* a bold line under the whole row */
         li.appendChild(d); ol.appendChild(li);
       });
       root.appendChild(ol);
