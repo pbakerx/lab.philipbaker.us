@@ -223,6 +223,11 @@
         var mw = el('div', 'mores fade');
         [].concat(v.more).forEach(function (m) { var mo = el('a', 'more', m.label + ' \u2197'); mo.href = m.href; mo.target = '_blank'; mo.rel = 'noopener'; mw.appendChild(mo); });
         root.appendChild(mw);
+        if (f && v.factsSide) {   /* sit the buttons under the side list of facts */
+          mw.classList.add('under'); mw.style.left = f.style.left;
+          var place = function () { mw.style.top = (f.offsetTop + f.offsetHeight + 44) + 'px'; };
+          place(); requestAnimationFrame(place); setTimeout(place, 120);
+        }
       }
       root.appendChild(g);
       /* still:  under each big video, the still it was animated from, small, with an arrow to the spot above */

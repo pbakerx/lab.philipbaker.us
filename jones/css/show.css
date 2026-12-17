@@ -265,3 +265,4 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 
 /* a smaller grey line above a title-slide headline */
 .t .pre{font-size:72px;font-weight:800;letter-spacing:-.045em;line-height:1.02;color:var(--soft);margin-bottom:34px;max-width:1500px;text-wrap:balance}
+.v-media .mores.under{right:auto;width:420px}

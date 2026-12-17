@@ -92,6 +92,7 @@ window.SHOW = {
     { id: 'okeii', title: 'Comprehensive Campaign Production', noTitle: true, aliases: ['okeii', 'oklahoma education impact initiative', 'campaign', 'campaign production'],
       steps: [
         { type: 'media', label: 'OKEII', grid: 3, link: 'https://youtu.be/AcRRiqcDmBk?si=0UYyF2UDx6M2mj9j', factsSide: true,
+          more: [{ label: 'The Scoreboard :30', href: 'https://youtu.be/cqssXXMsFuo' }, { label: 'They’re Leaving Us', href: 'https://youtu.be/bMLESaKnZrg' }, { label: 'Help Us :30', href: 'https://youtu.be/AcRRiqcDmBk' }],
           facts: ['Mixed media.', 'Video production.', 'Audio production.', 'Voice talent.', 'On-camera talent.'], items: [
           { kind: 'image', file: 'okeii-grid-1.jpg', label: 'OK 50th in public education' },
           { kind: 'image', file: 'okeii-grid-2.jpg', label: 'The Strong Readers Act' },
@@ -102,12 +103,8 @@ window.SHOW = {
           { kind: 'image', file: 'okeii-grid-7.jpg', label: '1-in-6, with speaker' },
           { kind: 'image', file: 'okeii-grid-8.jpg', label: 'Think critically and creatively' },
           { kind: 'image', file: 'okeii-grid-9.jpg', label: "Help strengthen Oklahoma's reading laws" }
-        ] },
-        /* the featured spot: Clock is Ticking :30 (also at https://youtu.be/r69Oh1n2YkQ), played from the deck with sound */
-        { type: 'media', label: 'OKEII · Clock is Ticking :30', feature: true,
-          more: [{ label: 'The Scoreboard :30', href: 'https://youtu.be/cqssXXMsFuo' }, { label: 'They’re Leaving Us', href: 'https://youtu.be/bMLESaKnZrg' }, { label: 'Help Us :30', href: 'https://youtu.be/AcRRiqcDmBk' }], items: [
-          { kind: 'video', file: 'okeii-clock-is-ticking.mp4', poster: 'okeii-clock-is-ticking.jpg', label: 'Clock is Ticking :30' }
         ] }
+
       ] },
 
     { id: 'honda-acura', title: 'Honda Acura', noTitle: true, aliases: ['honda', 'acura'],
