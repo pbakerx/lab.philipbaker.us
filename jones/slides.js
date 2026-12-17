@@ -72,7 +72,7 @@ window.SHOW = {
         ] }
       ] },
 
-    { id: 'mazzios', title: 'New Ways to Produce', noTitle: true, aliases: ['mazzios', 'mazzio', 'new ways to produce', 'produce', 'spots', 'wings'],
+    { id: 'mazzios', skip: true, title: 'New Ways to Produce', noTitle: true, aliases: ['mazzios', 'mazzio', 'new ways to produce', 'produce', 'spots', 'wings'],
       steps: [
         { type: 'media', label: 'Cheezzy Bread', grid: 3, items: [
           { kind: 'image', file: 'mazzios-cheezzy-1.jpg', label: 'Turn up the Cheezzy' },
