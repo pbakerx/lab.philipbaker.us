@@ -157,6 +157,8 @@ window.SHOW = {
         ] }
       ] },
 
+    { id: 'recent-examples', title: 'Working from the Phone', aliases: ['working from the phone', 'working', 'recent', 'recent examples', 'phone', 'phone it in', 'call', 'call the office', 'office'] },
+
     { id: 'second-brain', title: 'Second Brain', noTitle: true, aliases: ['second brain', 'brain', 'command center', 'dashboard'],
       steps: [
         /* Philip's phone, Dec 16 2026. Money figures, invoice numbers, the tax line and a client contact are blurred: this repo is public. */
@@ -166,8 +168,6 @@ window.SHOW = {
           { kind: 'image', file: 'second-brain-today.jpg', label: 'Today' }
         ] }
       ] },
-
-    { id: 'recent-examples', title: 'Working from the Phone', aliases: ['working from the phone', 'working', 'recent', 'recent examples', 'phone', 'phone it in', 'call', 'call the office', 'office'] },
 
     { id: 'press-videos', title: 'Press Videos', noTitle: true, aliases: ['press'],
       steps: [
