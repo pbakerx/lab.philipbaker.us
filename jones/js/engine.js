@@ -215,6 +215,7 @@
       }
       /* big: true  -- the videos as large as the canvas allows, side by side, edge to edge */
       if (v.big) { g.classList.add('big'); g.style.setProperty('--n', v.items.length); }
+      if (v.phones) g.classList.add('phones');   /* phones: true -- tall phone screenshots side by side, as tall as the canvas allows */
       root.appendChild(g);
       /* still:  under each big video, the still it was animated from, small, with an arrow to the spot above */
       if (v.big && v.items.some(function (it) { return it.still; })) {

@@ -232,3 +232,8 @@ a.slots.linked{color:inherit;text-decoration:none;cursor:pointer}
 .v-list ol.big .kids li:has(b.sub){flex-direction:column;align-items:flex-start;gap:0}
 .v-list ol.big .kids li b.sub{display:block;margin-top:12px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
 .v-list ol.big > li:only-child b.foot{display:block;margin-top:34px;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+
+/* phone screenshots: side by side, full height */
+.v-media .slots.phones{left:60px;right:60px;top:300px;bottom:44px;display:flex;justify-content:center;gap:64px}
+.v-media .slots.phones .slot{height:100%;width:auto;aspect-ratio:1320/2868;flex:none;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,15,5,.55)}
+.v-media .slots.phones .slot img{width:100%;height:100%;object-fit:cover}
