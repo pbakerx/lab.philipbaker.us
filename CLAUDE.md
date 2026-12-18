@@ -747,7 +747,10 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
   prints as a black-on-white sheet. Home, tiles and tallies all link to it (plain grey, never red). All three
   pages are built from `logos.js`. **Not on the root index, not in
   `sitemap.xml`, `noindex, nofollow`, Vercel Insights only (no GA, no lab hamburger)** —
-  same treatment as the two boards above. Always "Brock", never "Grok".
+  same treatment as the two boards above. Always "Brock", never "Grok". The top-left link on
+  all three pages is **"The lab"**, to `/` (Philip, Dec 18 2026: "remove the aechtech link and
+  replace with the lab"); the AechTech credit stays in the titles and the "Prepared for Brock
+  Institute by AechTech" lines, which are not links.
   - **The design rule is Philip's, and he graded the first pass a D for breaking it:** the
     opening screen comes BEFORE the logos, so it must not look like one. Plain Inter (light
     and bold, nothing else), black and white, no colour, no gradient, no big styled type, no
@@ -822,7 +825,7 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
       the mirror's `node_modules` (`GET /__store` lists it). Node is on the Mac mini, so a
       temporary launch entry can run it; take the entry back out after.
   - `og.jpg` is a headless-Chrome shot of the opening screen at 1200×630 — re-shoot it if
-    that screen changes (last done Dec 18 2026 for the six marks and the "Your name" fact).
+    that screen changes (last done Dec 18 2026, for the six marks, the "Your name" fact and "The lab").
 
 - **/missile-command** — one-file tribute to the 1980 arcade game (Sep 18 2026). Canvas, no
   assets, no build. Philip made it phone-only; the desktop layer was added on top, and on a
