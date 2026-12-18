@@ -745,7 +745,9 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     opening screen comes BEFORE the logos, so it must not look like one. Plain Inter (light
     and bold, nothing else), black and white, no colour, no gradient, no big styled type, no
     logos on the opening screen at all (it lists the numbers only, so nothing is given away).
-    The tallies page is the same, and it shows each mark's **B thumbnail on its light
+    The one exception is Philip's own (Dec 17 2026): the **"See the tallies" link is red**
+    (`--red`) and sits beside Get started, so it gets seen — leave it red, and keep it the only
+    colour. The tallies page is the same, and it shows each mark's **B thumbnail on its light
     square**, never a shrunken A tile. Thumbnails are only ever shown thumbnail-sized — the
     enlarged view of a B or C is a 220px square, never a big image.
   - **Adding a mark:** export `brock-v9-NN_main.png`, `_bw.png` (B) and `_chevron.png` (C)
@@ -756,7 +758,9 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     the index numbers and the tallies all read from `logos.js`; bump its `?v=` in both HTML
     files. A mark whose B and C come from a different export goes in the script's `PAIR` map:
     **06's are `extra-ab22`** (the bubble B), and 06's own `_bw`/`_chevron` (the plain
-    wordmark) belong to **16**. The names (the line under each number, e.g. "Simple typography") are
+    wordmark) belong to **16**. Likewise the `MAIN` map: **01's A tile is
+    `brock-v9-17_main.png`** (the glossy 3D profile B, artboard 34), which replaced 01's own
+    `_main` on Dec 17 2026 — so export 17 is not a mark of its own, and the next new mark is 18. The names (the line under each number, e.g. "Simple typography") are
     Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",
     "The B within B"). The descriptions are still Claude's drafts.
   - Every asset path is root-absolute (`/brockidentity/…`): with no `trailingSlash` set,

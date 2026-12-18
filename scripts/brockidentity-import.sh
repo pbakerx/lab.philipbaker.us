@@ -19,6 +19,11 @@
 # bubble B (brock-v9-extra-ab22_bw.png / _chevron.png), not 06's own _bw/_chevron, which are the
 # plain wordmark that 16 grew from.
 typeset -A PAIR=( 06 extra-ab22 )
+#
+# A mark whose A tile comes from another export goes in MAIN: 01's tile is brock-v9-17_main.png
+# (the glossy 3D profile B, artboard 34, Dec 17 2026), which replaced 01's own _main. An export
+# used this way is not imported as a mark of its own.
+typeset -A MAIN=( 01 17 )
 
 set -e
 src="$1"; shift || true
@@ -30,7 +35,9 @@ for main in "$src"/*_main.png(N); do
   base="${main:t:r}"            # brock-v9-01_main
   stem="${base%_main}"          # brock-v9-01
   nn="${stem##*-}"              # 01
+  if (( ${${(v)MAIN}[(Ie)$nn]} )); then continue; fi        # 17 is 01's tile, not a mark
   if (( $# )) && (( ! ${@[(Ie)$nn]} )); then continue; fi
+  [[ -n "${MAIN[$nn]}" ]] && main="$src/${stem%-*}-${MAIN[$nn]}_main.png"
   pair="$stem"; [[ -n "${PAIR[$nn]}" ]] && pair="${stem%-*}-${PAIR[$nn]}"   # brock-v9-extra-ab22
   bw="$src/${pair}_bw.png"; hex="$src/${pair}_chevron.png"
   sips -s format jpeg -s formatOptions 84 --resampleHeight 1500 "$main" --out "$out/$nn-a.jpg" >/dev/null

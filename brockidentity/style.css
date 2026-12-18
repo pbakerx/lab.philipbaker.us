@@ -10,6 +10,7 @@
   --line: rgba(237, 242, 246, .1);
   --paper: #eaeef2;
   --brock: #35c6e8;          /* the cyan of the first marks; each mark sets its own --acc */
+  --red: #ff3b30;           /* the tallies link, and nothing else */
   --gold: #ffd24a;           /* AechTech's gold */
   --text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;        /* everything you read */
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -43,7 +44,7 @@ button { font: inherit; color: inherit; }
 
 .intro { align-self: center; margin: clamp(48px, 10vh, 120px) 0; }
 .title { margin: 0; font: 700 clamp(34px, 4.6vw, 68px)/1.05 var(--text); letter-spacing: -.033em; color: var(--ink); }
-.start-row { display: flex; justify-content: flex-end; margin: clamp(28px, 5vh, 48px) 0 0; }
+.start-row { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 16px 32px; margin: clamp(28px, 5vh, 48px) 0 0; }
 .start {
   display: inline-flex; align-items: center; gap: 14px; padding: 13px 20px 13px 22px;
   border: 1px solid rgba(237, 242, 246, .32); border-radius: 2px;
@@ -63,9 +64,13 @@ button { font: inherit; color: inherit; }
 }
 .fact p:not(.lbl) { margin: 0; }
 .fact b { font-weight: 600; }
-.more { display: inline-block; margin-top: 10px; color: var(--mute); text-decoration: none; border-bottom: 1px solid rgba(237, 242, 246, .25); transition: color .2s, border-color .2s; }
+/* the one colour on the opening screen, on purpose (Philip, Dec 17 2026: "make it more visible") */
+.more {
+  display: inline-block; font-size: 15px; font-weight: 500; color: var(--red); text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--red) 45%, transparent); transition: border-color .2s;
+}
 .more span { display: inline-block; margin-left: .35em; transition: transform .25s var(--ease); }
-.more:hover, .more:focus-visible { color: var(--ink); border-bottom-color: var(--ink); outline: none; }
+.more:hover, .more:focus-visible { border-bottom-color: var(--red); outline: none; }
 .more:hover span, .more:focus-visible span { transform: translateX(3px); }
 
 /* the index: numbers only, so the opening screen gives nothing away */
