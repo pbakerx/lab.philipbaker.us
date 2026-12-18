@@ -110,7 +110,8 @@ button { font: inherit; color: inherit; }
 .code { display: block; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--mute); }
 .rail h2 { margin: 2px 0 0; font: 600 13px/1.3 var(--text); text-wrap: balance; }   /* long names break into even lines */
 /* thumbs up / down: the chosen one fills in; pressing your own vote again takes it back */
-.vote { display: flex; justify-content: flex-start; gap: 14px; margin-top: 26px; }
+.vote { margin-top: 26px; }
+.thumbs { display: flex; justify-content: flex-start; gap: 14px; }
 .vb {
   width: 42px; height: 42px; padding: 0; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center; color: var(--mute);
@@ -124,6 +125,53 @@ button { font: inherit; color: inherit; }
 .vb[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 .vb[aria-pressed="true"] { animation: vbPop .35s var(--ease); }
 @keyframes vbPop { 40% { transform: scale(1.14); } }
+/* stars: with a thumbs up, how much (Philip, Dec 18 2026: "so if thumbs up, how many stars").
+   Hidden until the up is pressed; the same star again clears it. Ink only, like everything else here. */
+.stars { display: none; margin: 14px 0 0 -3px; }
+.vote.up .stars { display: flex; animation: starsIn .45s var(--ease); }
+@keyframes starsIn { from { opacity: 0; transform: translateY(-4px); } }
+.sb {
+  width: 24px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; color: var(--mute);
+}
+.sb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill .15s, color .15s, transform .2s var(--ease); }
+.sb.on { color: var(--ink); }
+.sb.on svg { fill: currentColor; }
+.sb[aria-pressed="true"] svg { animation: vbPop .35s var(--ease); }
+.sb:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-radius: 3px; }
+@media (hover: hover) {                       /* a pointer previews the count before the click */
+  .stars:hover .sb { color: var(--ink); }
+  .stars:hover .sb svg { fill: currentColor; }
+  .stars .sb:hover ~ .sb { color: var(--mute); }
+  .stars .sb:hover ~ .sb svg { fill: none; }
+  .sb:hover svg { transform: scale(1.12); }
+}
+.stars-say { display: none; margin: 4px 0 0; font-size: 12px; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
+.vote.up .stars-say { display: block; }
+
+/* the name: asked once, at the first vote, in a plain box */
+.who {
+  width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid rgba(237, 242, 246, .2); border-radius: 8px;
+  background: var(--bg); color: var(--ink);
+}
+.who::backdrop { background: rgba(3, 5, 8, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.who[open] { animation: lbIn .3s var(--ease); }
+.who-f { padding: 26px 26px 22px; }
+.who-p { margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.who input {
+  width: 100%; padding: 12px 14px; border: 1px solid rgba(237, 242, 246, .28); border-radius: 2px;
+  background: transparent; color: var(--ink); font: 500 18px/1.3 var(--text); outline: none;
+}
+.who input:focus { border-color: var(--ink); }
+.who-b { display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-top: 22px; }
+.who-x, .who-link {
+  padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; cursor: pointer;
+  font: inherit; font-weight: 500; color: var(--mute); transition: color .2s, border-color .2s;
+}
+.who-x { font-size: 15px; }
+.who-link { border-bottom-color: rgba(237, 242, 246, .3); }
+.who-x:hover, .who-x:focus-visible, .who-link:hover, .who-link:focus-visible { color: var(--ink); border-bottom-color: var(--ink); outline: none; }
+.who-ok { background: transparent; cursor: pointer; }
 .tag {
   display: inline-block; margin-top: 8px; padding: 4px 8px 3px; border-radius: 99px;
   font: 600 12px/1 var(--text);
@@ -290,7 +338,10 @@ html:has(.lb[open]) { overflow: hidden; }
   .rail h2 { font-size: 14px; }
   .tag { justify-self: start; margin-top: 8px; }
   .rail { grid-template-columns: auto 1fr auto; }
-  .vote { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin-top: 0; gap: 12px; }
+  .vote { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin-top: 0; }
+  .thumbs { gap: 12px; justify-content: flex-end; }
+  .stars { margin: 10px -3px 0 0; justify-content: flex-end; }
+  .stars-say { text-align: right; }
   .rail, .mk.wide .rail { grid-column: 1; grid-row: auto; }
   .stage, .mk.wide .stage { grid-column: 1; grid-row: auto; width: 100%; }
   .tile { width: 100%; }

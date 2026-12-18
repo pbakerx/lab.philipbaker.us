@@ -24,20 +24,22 @@
   /* ── hero ── */
   document.querySelectorAll('.n-count').forEach(function (n) { n.textContent = LIST.length; });
 
-  /* ── votes: a thumbs up or down per mark, per browser ──
-     The browser keeps a random voter id and its own votes in localStorage (no login, no cookie sent
-     anywhere); each vote also goes to /api/brockvotes, which keeps the tally. A vote that cannot be
-     sent stays queued and goes the next time the page is open. Nobody sees the counts here; they are
-     on /brockidentity/tallies/. */
+  /* ── votes: a thumbs up or down per mark, stars on a thumbs up, and a name ──
+     Round 2 (Dec 18 2026, after the presentation). The browser keeps a random voter id, the name the person
+     typed and its own votes in localStorage (no login, no cookie sent anywhere). Every vote also goes to
+     /api/brockvotes with that name, because the tallies show who voted for what. A vote that cannot be sent
+     stays in the outbox and goes the next time the page is open. Nobody sees the counts here; they are on
+     /brockidentity/tallies/. Round 1's votes were kept under 'brockidentity-votes-v1' and are left alone. */
   var Votes = (function () {
-    var KEY = 'brockidentity-votes-v1', API = '/api/brockvotes';
-    var st = load(), busy = {}, groups = {};
+    var KEY = 'brockidentity-votes-v2', API = '/api/brockvotes', NAME_MAX = 40;
+    var st = load(), busy = {}, groups = {}, shown = [];
     function load() {
       var o; try { o = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { o = {}; }
       if (!o || typeof o !== 'object') o = {};
       if (typeof o.id !== 'string' || !/^[a-z0-9-]{16,64}$/.test(o.id)) o.id = newId();
+      o.name = typeof o.name === 'string' ? clean(o.name) : '';
       o.votes = o.votes && typeof o.votes === 'object' ? o.votes : {};
-      o.pending = o.pending && typeof o.pending === 'object' ? o.pending : {};
+      o.out = o.out && typeof o.out === 'object' ? o.out : {};
       return o;
     }
     function newId() {
@@ -45,44 +47,138 @@
       var a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
       return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
     }
+    function clean(s) { return Array.from(String(s).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()).slice(0, NAME_MAX).join('').trim(); }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
-    function paint(no) {
-      var g = groups[no], v = st.votes[no] || 'none';
-      if (!g) return;
-      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+
+    // the outbox: one payload per voter and mark, the newest wins. It carries its own voter id and name,
+    // so "Not Dana?" never loses a vote of Dana's that had not gone yet.
+    function queue(no) {
+      var cur = st.votes[no] || { v: 'none', s: 0 };
+      st.out[st.id + '|' + no] = { voter: st.id, no: no, v: cur.v, s: cur.v === 'up' ? (cur.s || 0) : 0, name: st.name };
+      save(); send(st.id + '|' + no);
     }
-    function send(no) {
-      if (busy[no] || !(no in st.pending)) return;
-      var v = st.pending[no]; busy[no] = true;
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({ voter: st.id, no: no, v: v }) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); if (st.pending[no] === v) { delete st.pending[no]; save(); } })
+    function send(k) {
+      var p = st.out[k]; if (busy[k] || !p) return;
+      var body = JSON.stringify(p); busy[k] = true;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: body })
+        .then(function (r) {
+          // sent, or refused for good (a 400 will never succeed): either way it leaves the outbox
+          if ((r.ok || r.status === 400) && st.out[k] && JSON.stringify(st.out[k]) === body) { delete st.out[k]; save(); }
+        })
         .catch(function () {})
-        .then(function () { busy[no] = false; if (no in st.pending && st.pending[no] !== v) send(no); });
+        .then(function () { busy[k] = false; if (st.out[k] && JSON.stringify(st.out[k]) !== body) send(k); });
     }
+    function flush() { Object.keys(st.out).forEach(send); }
+
+    function paint(no) {
+      var g = groups[no]; if (!g) return;
+      var cur = st.votes[no] || { v: 'none', s: 0 }, s = cur.v === 'up' ? (cur.s || 0) : 0;
+      g.thumbs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === cur.v)); });
+      g.box.classList.toggle('up', cur.v === 'up');
+      g.stars.forEach(function (b, i) { b.classList.toggle('on', i < s); b.setAttribute('aria-pressed', String(i + 1 === s)); });
+      g.say.textContent = s ? s + ' of 5' : 'How much?';
+    }
+    function paintAll() { Object.keys(groups).forEach(paint); shown.forEach(function (f) { f(); }); }
+
+    // the name, asked once, at the first vote
+    var dlg = document.querySelector('.who'), form = dlg && dlg.querySelector('form');
+    var input = dlg && dlg.querySelector('input'), why = dlg && dlg.querySelector('.who-p'), ok = dlg && dlg.querySelector('.who-ok');
+    var after = null;
+    function ask(mode, then) {
+      if (!dlg || !dlg.showModal) { var n = clean(prompt('Your name, for the tallies:') || ''); if (n) { setName(n, mode); if (then) then(); } return; }
+      after = then || null;
+      why.textContent = mode === 'switch' ? 'Your votes start fresh on this device. ' + st.name + '\u2019s stay in the tallies as they are.'
+        : mode === 'rename' ? 'Your votes stay as they are and carry the new name.'
+        : 'The tallies show who voted for what, by name.';
+      ok.textContent = mode === 'first' ? 'Vote' : 'Save';
+      input.value = mode === 'rename' ? st.name : '';
+      form.dataset.mode = mode;
+      dlg.showModal(); input.focus(); input.select();
+    }
+    function setName(n, mode) {
+      if (mode === 'switch') { flush(); st = { id: newId(), name: n, votes: {}, out: st.out }; save(); paintAll(); return; }
+      var was = st.name; st.name = n; save();
+      if (was && was !== n) Object.keys(st.votes).forEach(queue);   // every current vote carries the new name
+      paintAll();
+    }
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n = clean(input.value); if (!n) { input.focus(); return; }
+        var f = after; after = null;
+        setName(n, form.dataset.mode); dlg.close();
+        if (f) f();
+      });
+      dlg.querySelector('.who-x').addEventListener('click', function () { after = null; dlg.close(); });
+      dlg.addEventListener('close', function () { after = null; });
+    }
+    function need(f) { if (st.name) f(); else ask('first', f); }
+
     function pick(no, v) {
-      var next = st.votes[no] === v ? 'none' : v;     // pressing your own vote again takes it back
-      if (next === 'none') delete st.votes[no]; else st.votes[no] = next;
-      st.pending[no] = next; save(); paint(no); send(no);
+      need(function () {
+        var cur = st.votes[no];
+        if (cur && cur.v === v) delete st.votes[no];          // pressing your own vote again takes it back
+        else st.votes[no] = { v: v, s: v === 'up' && cur && cur.v === 'up' ? cur.s : 0 };
+        paint(no); queue(no);
+      });
+    }
+    function star(no, k) {
+      need(function () {
+        var cur = st.votes[no];
+        st.votes[no] = { v: 'up', s: cur && cur.v === 'up' && cur.s === k ? 0 : k };   // the same star again clears it
+        paint(no); queue(no);
+      });
     }
     function buttons(no) {
-      var g = el('div', 'vote'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Your vote on mark ' + no);
+      var box = el('div', 'vote'), row = el('div', 'thumbs');
+      row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Your vote on mark ' + no);
+      var g = { box: box, thumbs: [], stars: [] };
       [['up', 'Thumbs up'], ['down', 'Thumbs down']].forEach(function (d) {
         var b = el('button', 'vb ' + d[0]); b.type = 'button'; b.dataset.v = d[0];
         b.setAttribute('aria-label', d[1] + ' for mark ' + no); b.title = d[1];
         b.innerHTML = T.THUMB;                          // our own static icon, never data
         b.addEventListener('click', function () { pick(no, d[0]); });
-        g.appendChild(b);
+        row.appendChild(b); g.thumbs.push(b);
       });
+      box.appendChild(row);
+      // stars appear with a thumbs up: how much you like it
+      var sr = el('div', 'stars'); sr.setAttribute('role', 'group'); sr.setAttribute('aria-label', 'How much you like mark ' + no);
+      for (var k = 1; k <= 5; k++) (function (k) {
+        var b = el('button', 'sb'); b.type = 'button';
+        b.setAttribute('aria-label', k + (k === 1 ? ' star' : ' stars')); b.title = k + (k === 1 ? ' star' : ' stars');
+        b.innerHTML = T.STAR;                             // our own static icon, never data
+        b.addEventListener('click', function () { star(no, k); });
+        sr.appendChild(b); g.stars.push(b);
+      })(k);
+      box.appendChild(sr);
+      g.say = el('p', 'stars-say'); g.say.setAttribute('aria-live', 'polite'); box.appendChild(g.say);
       groups[no] = g; paint(no);
-      return g;
+      return box;
     }
+
+    // "Voting as Dana. Change · Not Dana?" on the opening screen
+    function who(host) {
+      function draw() {
+        host.textContent = '';
+        if (!st.name) { host.appendChild(document.createTextNode('We\u2019ll ask your name at your first vote, so the tallies can show who chose what.')); return; }
+        host.appendChild(document.createTextNode('Voting as '));
+        host.appendChild(el('b', null, st.name));
+        host.appendChild(document.createTextNode('. '));
+        var c = el('button', 'who-link', 'Change'); c.type = 'button';
+        c.addEventListener('click', function () { ask('rename'); });
+        var o = el('button', 'who-link', 'Not ' + st.name + '?'); o.type = 'button';
+        o.addEventListener('click', function () { ask('switch'); });
+        host.appendChild(c); host.appendChild(document.createTextNode(' \u00b7 ')); host.appendChild(o);
+      }
+      shown.push(draw); draw();
+    }
+
     save();
-    function flush() { Object.keys(st.pending).forEach(send); }
     setTimeout(flush, 1500);
     addEventListener('online', flush);
-    return { buttons: buttons };
+    return { buttons: buttons, who: who };
   })();
+  document.querySelectorAll('.who-line').forEach(Votes.who);
 
   /* ── the index and the sections ── */
   var ol = document.querySelector('.index ol');
@@ -186,8 +282,9 @@
   var dock = document.querySelector('.dock');
   var dockN = dock.querySelector('.dock-n b');
   var prevB = dock.querySelector('[data-go="-1"]'), nextB = dock.querySelector('[data-go="1"]');
-  // the last mark's number, not the count: the numbers skip (17 became 01's tile), and 18 of 17 would read wrong
-  dock.querySelector('.dock-n span').textContent = '/ ' + (LIST.length ? LIST[LIST.length - 1].no : '0');
+  // the mark's own number, then where it sits in the show: the numbers skip (01 02 03 07 13 14 since Dec 18 2026),
+  // so "07 / 14" would read as fourteen marks
+  var dockOf = dock.querySelector('.dock-n span');
   var current = -1, hero = document.querySelector('.hero');
 
   function where() {
@@ -207,6 +304,7 @@
       dock.classList.toggle('on', past);
       var shown = Math.max(current, 0);
       dockN.textContent = LIST[shown] ? LIST[shown].no : '';
+      dockOf.textContent = LIST.length ? '\u00b7  ' + (shown + 1) + ' of ' + LIST.length : '';
       prevB.disabled = current <= 0;
       nextB.disabled = current >= sections.length - 1;
     });

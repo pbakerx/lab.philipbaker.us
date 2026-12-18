@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brockidentity/style.css?v=17">
+<link rel="stylesheet" href="/brockidentity/style.css?v=18">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -38,8 +38,9 @@
   </div>
 
   <div class="facts">
-    <div class="fact"><p class="lbl">Marks</p><p><b class="n-count">17</b> primary marks for review.</p></div>
-    <div class="fact"><p class="lbl">Your vote</p><p>Give each one a thumbs up or down as you go.</p></div>
+    <div class="fact"><p class="lbl">Marks</p><p><b class="n-count">6</b> primary marks for review.</p></div>
+    <div class="fact"><p class="lbl">Your vote</p><p>Give each one a thumbs up or down as you go, and stars for the ones you like.</p></div>
+    <div class="fact"><p class="lbl">Your name</p><p class="who-line">We’ll ask your name at your first vote, so the tallies can show who chose what.</p></div>
   </div>
 
   <nav class="index" aria-label="Jump to a mark"><p class="lbl">Go to</p><ol></ol></nav>
@@ -69,9 +70,18 @@
 
 <nav class="dock" aria-label="Move between marks">
   <button type="button" class="dock-b" data-go="-1" aria-label="Previous mark">&#8249;</button>
-  <a class="dock-n" href="#top" title="Back to the index"><b>01</b><span>/ 15</span></a>
+  <a class="dock-n" href="#top" title="Back to the index"><b>01</b><span>&middot;&nbsp; 1 of 6</span></a>
   <button type="button" class="dock-b" data-go="1" aria-label="Next mark">&#8250;</button>
 </nav>
+
+<dialog class="who" aria-labelledby="who-t">
+  <form class="who-f" novalidate>
+    <p class="lbl" id="who-t">Your name</p>
+    <p class="who-p">The tallies show who voted for what, by name.</p>
+    <input type="text" name="n" maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="done" spellcheck="false" aria-labelledby="who-t">
+    <div class="who-b"><button type="button" class="who-x">Cancel</button><button type="submit" class="start who-ok">Vote</button></div>
+  </form>
+</dialog>
 
 <dialog class="lb" aria-label="Enlarged view">
   <form method="dialog" class="lb-x"><button aria-label="Close">&times;</button></form>
@@ -82,8 +92,8 @@
   <div class="lb-pick" role="group" aria-label="Which view"></div>
 </dialog>
 
-<script src="/brockidentity/logos.js?v=8"></script>
-<script src="/brockidentity/tile.js?v=3"></script>
-<script src="/brockidentity/app.js?v=10"></script>
+<script src="/brockidentity/logos.js?v=9"></script>
+<script src="/brockidentity/tile.js?v=4"></script>
+<script src="/brockidentity/app.js?v=11"></script>
 </body>
 </html>

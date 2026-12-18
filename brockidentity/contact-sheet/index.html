@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brockidentity/style.css?v=17">
+<link rel="stylesheet" href="/brockidentity/style.css?v=18">
 <script>document.documentElement.classList.add('js')</script>
 <style>
   /* every mark's B thumbnail (the mark it grew from; not the hex: Philip, Dec 18 2026) on one strict grid:
@@ -25,7 +25,7 @@
 
   .sheet {
     list-style: none; margin: 0; padding: 28px 0 0; border-top: 1px solid var(--line);
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 32px; align-items: start;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 180px)); gap: 44px 32px; align-items: start;
   }
   .cell a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
   .cell a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
@@ -42,11 +42,11 @@
   .js .cell { opacity: 0; transform: translateY(10px); }
   .js .cell.in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 40ms); }
 
-  /* more columns as the page narrows, so a square stays roughly 105-175px: thumbnail-sized, never bigger */
-  @media (max-width: 1100px) { .sheet { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-  @media (max-width: 860px)  { .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; } }
-  @media (max-width: 600px)  { .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } .cap { font-size: 12px; gap: 0 8px; } }
-  @media (max-width: 400px)  { .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* six marks since Dec 18 2026: one row of six, then two rows of three, then three of two, so no row is
+     ever left short. A square is never wider than 180px: thumbnail-sized at every width, never bigger. */
+  @media (max-width: 860px)  { .sheet { grid-template-columns: repeat(3, minmax(0, 180px)); gap: 36px 24px; } }
+  @media (max-width: 600px)  { .sheet { gap: 32px 20px; } .cap { font-size: 12px; gap: 0 8px; } }
+  @media (max-width: 400px)  { .sheet { grid-template-columns: repeat(2, minmax(0, 180px)); } }
   @media (prefers-reduced-motion: reduce) { .js .cell { opacity: 1; transform: none; transition: none; } }
 
   /* it prints as a proper sheet: black on white, six across, nothing split over a page */
@@ -78,8 +78,8 @@
   <p class="cs-note">Prepared for Brock Institute by AechTech, December 2026. Each one opens that mark in the presentation.</p>
 </div>
 
-<script src="/brockidentity/logos.js?v=8"></script>
-<script src="/brockidentity/tile.js?v=3"></script>
+<script src="/brockidentity/logos.js?v=9"></script>
+<script src="/brockidentity/tile.js?v=4"></script>
 <script>
 (function () {
   'use strict';

@@ -738,12 +738,13 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
   presentation from AechTech (Dec 17 2026). Each mark is shown three ways — **A** the primary
   tile, **B** the mark it grew from (the inspiration), **C** that mark on the black hexagon —
   under a number/letter code (06A, 06B, 06C) with Philip's name for it, and every mark has a
-  thumbs up / down. `/brockidentity/tallies` ranks them, and `/brockidentity/contact-sheet`
+  thumbs up / down, with one to five stars on a thumbs up. `/brockidentity/tallies` ranks them
+  and shows who voted what, and `/brockidentity/contact-sheet`
   (Dec 18 2026, Philip: "a contact sheet of all the thumbs… like an artwork grid… german design")
   lays every mark's B thumbnail out on one strict grid — B only, no hex (Philip, the same day) —
-  6 across, then 5, 4, 3, 2 (a square stays about 105-175px); the code in each frame's corner, number and name under it, each one a
-  link to its mark; it prints as a
-  black-on-white sheet. Home, tiles and tallies all link to it (plain grey, never red). All three
+  one row of six, then 3 and 2 across so no row is left short (a square is never over 180px);
+  the code in each frame's corner, number and name under it, each one a link to its mark; it
+  prints as a black-on-white sheet. Home, tiles and tallies all link to it (plain grey, never red). All three
   pages are built from `logos.js`. **Not on the root index, not in
   `sitemap.xml`, `noindex, nofollow`, Vercel Insights only (no GA, no lab hamburger)** —
   same treatment as the two boards above. Always "Brock", never "Grok".
@@ -756,6 +757,12 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     colour. The tallies page is the same, and it shows each mark's **B thumbnail on its light
     square**, never a shrunken A tile. Thumbnails are only ever shown thumbnail-sized — the
     enlarged view of a B or C is a 220px square, never a big image.
+  - **The show is six marks: 01, 02, 03, 07, 13, 14** (Dec 18 2026, after the presentation;
+    Philip: "we're only keeping in the show these versions: 1, 2, 3, 7, 13, 14"). The other
+    eleven (04-06, 08-12, 15, 16, 18) sit in a comment at the bottom of `logos.js` with their
+    names, and all their images are still in `img/`: moving a line back up restores a mark.
+    The numbers are the marks' own and skip, so the dock reads "07 · 4 of 6" (the position,
+    not the number) and the opening screen's count is `LIST.length`.
   - **Adding a mark:** export `brock-v9-NN_main.png`, `_bw.png` (B) and `_chevron.png` (C)
     into `03. Brock Institute/Identity Development/v9_PNG_Exports/`, run
     `scripts/brockidentity-import.sh "<that folder>" NN` (sips only; writes
@@ -766,8 +773,8 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     **06's are `extra-ab22`** (the bubble B), and 06's own `_bw`/`_chevron` (the plain
     wordmark) belong to **16**. Likewise the `MAIN` map, which names a FILE (without `.png`):
     **01's A tile is `brock-v9-17_main`** (the glossy 3D profile B, artboard 34), which replaced
-    01's own `_main` on Dec 17 2026 — so export 17 is not a mark of its own and the numbers skip
-    it (the dock reads "16 / 18", the last mark's number, not the count). **18's is
+    01's own `_main` on Dec 17 2026 — so export 17 is not a mark of its own (Philip, Dec 18:
+    "there is no 17"). **18's is
     `brock-v9-19_main`** (Dec 18 2026, Philip: "it should b" that one — the glossy blue B; it
     replaced three earlier 18 mains, the navy `_main`, `_main_lighter` and
     `_main_lighter_type-match`), so export 19 is not a mark of its own either. That export carries a
@@ -781,19 +788,41 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     2026 ("we don't need these anywhere") — don't add a paragraph back under the tile.
   - Every asset path is root-absolute (`/brockidentity/…`): with no `trailingSlash` set,
     Vercel also serves `/brockidentity` with no slash, and relative paths would 404 there.
-  - **Votes** — `api/brockvotes.js` + `lib/brockvotes.js`, on the lab's Blob store, per the
-    Vault's Blob note: every vote is a NEW object at
-    `brockvotes/<NN>/<voter hmac>.<u|d|n>.<stamp>.json` (state in the pathname, so a tally is
-    one `list()`; the newest object per mark and voter wins; older ones are tidied). The voter
-    is a random id in `localStorage["brockidentity-votes-v1"]` — one vote per mark per
-    browser, not per person; only its HMAC (`BROCKVOTES_SECRET`, else `WIDGET_MAKER_SECRET`,
-    else the Blob token) reaches the store. Pressing your own vote again sends `none`. Votes
-    made offline wait in `pending` and are sent on reload or reconnect. Origin check,
-    150 posts per 10 minutes per IP, `no-store`. To wipe the tallies before a real review,
-    delete the `brockvotes/` objects (`npx vercel blob list/del … --rw-token "$TOKEN"`, see
-    /widget-maker).
+  - **Votes, round 2** (Dec 18 2026, after the presentation; Philip: "Add a star system for each
+    user. so they can weight how much they like it. So if thumbs up, how many stars. Ask their
+    name so you can present who did what in the tallies. Wipe the tallies clean and start at
+    zero"). `api/brockvotes.js` + `lib/brockvotes.js`, on the lab's Blob store, per the Vault's
+    Blob note: every vote is a NEW object at
+    `brockvotes/round2/<NN>/<voter hmac>.<u|d|n><stars 0-5>.<name, base64url>.<stamp>.json`
+    (state in the pathname, so a tally is one `list()`; the newest object per mark and voter
+    wins; older ones are tidied). Stars count only on an up; a down is stored as `d0`.
+    - **The name** is asked once, in a plain `<dialog>`, at the person's first vote, kept in
+      `localStorage["brockidentity-votes-v2"]` with the random voter id, and sent with every
+      vote; the server cleans it (no control/format characters, no `<>`, 40 characters) and
+      refuses a vote without one. The opening screen's "Your name" fact reads "Voting as Dana.
+      Change · Not Dana?": **Change** renames (every current vote is re-sent with the new name),
+      **Not Dana?** starts a new voter on the same device for a shared iPad, leaving Dana's
+      votes in the tally. Unsent votes wait in an `out` box keyed by voter and mark, each
+      carrying its own voter id and name, so switching never loses one. Still one vote per mark
+      per BROWSER: the tallies' "who" grid shows each browser by the name it typed.
+    - **The tallies** sort by **Top score** by default: the average of everyone's stars on a mark,
+      a thumbs down counting as 0 and a thumbs up with no stars left out. Then Most liked, Most
+      disliked, By number. Below the ranking, "Who voted what" is a table, one row a person
+      (sorted by name), one column a mark (its B thumbnail and number): stars, a thumb, or a dash.
+      Names are shown to anyone with the link, which the page says.
+    - **The wipe was a new prefix, not a delete.** Round 1 (thumbs only, `brockvotes/<NN>/…`,
+      `localStorage["brockidentity-votes-v1"]`) is still in the store — five thumbs up from two
+      browsers, on 01, 05, 13, 14 and 16 — and nothing reads it. To wipe round 2 the same way,
+      move `ROOT` and `PATH_RE` in the lib to `round3` and the page's key to `-v3`; to delete
+      objects for good, `npx vercel blob list/del … --rw-token "$TOKEN"` (see /widget-maker).
+    - The voter HMAC uses `BROCKVOTES_SECRET`, else `WIDGET_MAKER_SECRET`, else the Blob token.
+      Origin check, 150 posts per 10 minutes per IP, `no-store`.
+    - **Testing it locally:** `scratchpad/node-serve.mjs <mirror> <port>` serves a mirror of the
+      lab and runs the REAL `api/brockvotes.js` against an in-memory `@vercel/blob` stand-in in
+      the mirror's `node_modules` (`GET /__store` lists it). Node is on the Mac mini, so a
+      temporary launch entry can run it; take the entry back out after.
   - `og.jpg` is a headless-Chrome shot of the opening screen at 1200×630 — re-shoot it if
-    that screen changes.
+    that screen changes (last done Dec 18 2026 for the six marks and the "Your name" fact).
 
 - **/missile-command** — one-file tribute to the 1980 arcade game (Sep 18 2026). Canvas, no
   assets, no build. Philip made it phone-only; the desktop layer was added on top, and on a

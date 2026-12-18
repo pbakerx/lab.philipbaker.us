@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brockidentity/style.css?v=17">
+<link rel="stylesheet" href="/brockidentity/style.css?v=18">
 <style>
   /* the same plain type as the presentation's opening screen: Inter, black and white, nothing else */
   .tl { max-width: 1040px; margin: 0 auto; padding: 26px var(--pad) 80px; }
@@ -23,6 +23,7 @@
   .tl-facts p { margin: 0; }
   .tl-facts .v { font-size: 22px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   .tl-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: clamp(36px, 6vh, 56px) 0 0; padding: 18px 0 14px; border-top: 1px solid var(--line); }
+  .tl-bar > .lbl { margin: 0; }
   .tl-sort { display: flex; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; }
   .tl-sort .lbl { margin: 0; }
   .tl-sort button, .tl-refresh {
@@ -33,7 +34,7 @@
   .tl-refresh:hover, .tl-sort button:hover { color: var(--ink); }
   .tl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .tl-row {
-    display: grid; grid-template-columns: 28px 56px minmax(0, 1fr) minmax(120px, 32%) 112px; align-items: center;
+    display: grid; grid-template-columns: 28px 56px minmax(0, 1fr) 132px 112px; align-items: center;
     gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
   }
   .tl-row:hover .tl-name span { text-decoration: underline; text-underline-offset: 3px; }
@@ -43,24 +44,52 @@
   .tl-name { font-size: 15px; line-height: 1.35; }
   .tl-name b { font-weight: 600; color: var(--ink); margin-right: .6em; font-variant-numeric: tabular-nums; }
   .tl-name span { font-weight: 400; color: var(--soft); }
-  .tl-meter { display: flex; height: 6px; background: rgba(237, 242, 246, .08); }
-  .tl-meter i { display: block; height: 100%; transition: width .6s var(--ease); }
-  .tl-meter .u { background: var(--ink); }
-  .tl-meter .d { background: #6b747d; }
+  /* the score: five stars filled to the average, and the number */
+  .tl-score { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tl-score.z { color: var(--faint); font-weight: 400; }
+  .five { position: relative; display: inline-flex; flex: none; }
+  .five svg { width: 14px; height: 14px; margin-right: 2px; flex: none; fill: rgba(237, 242, 246, .14); }
+  .five .fg { position: absolute; inset: 0 auto 0 0; display: flex; overflow: hidden; white-space: nowrap; transition: width .6s var(--ease); }
+  .five .fg svg { fill: var(--ink); }
   .tl-n { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   .tl-n span { display: inline-flex; align-items: center; gap: 6px; }
   .tl-n svg { width: 15px; height: 15px; color: var(--mute); }
   .tl-n .d svg { transform: scaleY(-1); }
   .tl-n .z { color: var(--faint); font-weight: 400; }
-  .tl-note { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
+  .tl-note { margin: 18px 0 0; font-size: 13px; color: var(--mute); text-wrap: pretty; }
   .tl-empty { padding: 40px 0; color: var(--mute); }
+
+  /* who voted what: one line a person, one column a mark */
+  .tl-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+  .tl-who { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .tl-who th, .tl-who td { padding: 11px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  .tl-who thead th { padding: 14px 6px 10px; font-size: 13px; font-weight: 600; color: var(--ink); vertical-align: bottom; }
+  .tl-who thead a { display: grid; justify-items: center; gap: 7px; color: inherit; text-decoration: none; }
+  .tl-who thead a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .tl-who .mini { position: relative; width: 34px; height: 34px; border-radius: 3px; background: var(--paper); }
+  .tl-who .mini img { position: absolute; inset: 13%; width: 74%; height: 74%; object-fit: contain; }
+  .tl-who th:first-child { text-align: left; padding-left: 0; width: 34%; white-space: normal; }
+  .tl-who thead th:first-child { font-weight: 500; color: var(--mute); }
+  .tl-who tbody th { font-weight: 600; color: var(--ink); }
+  .tl-who td { color: var(--ink); font-weight: 600; }
+  .tl-who td .c { display: inline-flex; align-items: center; gap: 4px; }
+  .tl-who td svg { width: 14px; height: 14px; }
+  .tl-who td .st svg { fill: var(--ink); }
+  .tl-who td .tu svg, .tl-who td .td svg { width: 15px; height: 15px; color: var(--mute); }
+  .tl-who td .td svg { transform: scaleY(-1); }
+  .tl-who td .z { color: var(--faint); font-weight: 400; }
+
   @media (max-width: 640px) {
     .tl-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .tl-facts .v { font-size: 18px; }
-    .tl-row { grid-template-columns: 22px 48px minmax(0, 1fr) 92px; gap: 12px; }
+    .tl-row { grid-template-columns: 22px 48px minmax(0, 1fr) 92px; gap: 6px 12px; }
     .tl-th { width: 48px; height: 48px; }
-    .tl-meter { grid-column: 3 / span 2; grid-row: 2; }
+    .tl-score { grid-column: 3 / span 2; grid-row: 2; }
     .tl-name span { display: block; }
+    .tl-who { font-size: 14px; }
+    .tl-who th, .tl-who td { padding-left: 3px; padding-right: 3px; }
+    .tl-who th:first-child { width: auto; }
+    .tl-who .mini { width: 28px; height: 28px; }
   }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -82,7 +111,8 @@
   <div class="tl-bar">
     <div class="tl-sort" role="group" aria-label="Sort by">
       <p class="lbl">Sort</p>
-      <button type="button" data-sort="liked" aria-pressed="true">Most liked</button>
+      <button type="button" data-sort="score" aria-pressed="true">Top score</button>
+      <button type="button" data-sort="liked" aria-pressed="false">Most liked</button>
       <button type="button" data-sort="disliked" aria-pressed="false">Most disliked</button>
       <button type="button" data-sort="number" aria-pressed="false">By number</button>
     </div>
@@ -90,55 +120,107 @@
   </div>
 
   <ol class="tl-list"></ol>
-  <p class="tl-note">One vote per mark per browser; the newest one counts. It refreshes by itself every 20 seconds while this page is open.</p>
+  <p class="tl-note">A thumbs up can carry one to five stars. The score is the average of everyone’s stars on a mark, a thumbs down counting as none; a thumbs up with no stars is left out of it.</p>
+
+  <div class="tl-bar"><p class="lbl">Who voted what</p></div>
+  <div class="tl-wrap"><table class="tl-who"><thead><tr><th scope="col">Name</th></tr></thead><tbody></tbody></table></div>
+  <p class="tl-note">Each name is the one its voter typed. One vote per mark per browser; the newest one counts. Counting since December 18, 2026. This page refreshes by itself every 20 seconds while it is open.</p>
 </div>
 
-<script src="/brockidentity/logos.js?v=8"></script>
-<script src="/brockidentity/tile.js?v=3"></script>
+<script src="/brockidentity/logos.js?v=9"></script>
+<script src="/brockidentity/tile.js?v=4"></script>
 <script>
 (function () {
   'use strict';
   var LIST = window.BROCK_LOGOS || [], T = window.BrockTile;
   var listEl = document.querySelector('.tl-list');
-  var sortBy = 'liked', data = null, rows = {};
+  var headRow = document.querySelector('.tl-who thead tr'), body = document.querySelector('.tl-who tbody');
+  var sortBy = 'score', data = null, rows = {};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function count(cls, n) {
-    var s = el('span', n ? cls : cls + ' z'); s.innerHTML = T.THUMB;   // our own static icon
-    s.appendChild(document.createTextNode(String(n))); return s;
+  function icon(cls, svg, text) {
+    var s = el('span', cls); s.innerHTML = svg;                  // our own static icons, never data
+    if (text != null) s.appendChild(document.createTextNode(String(text)));
+    return s;
+  }
+  function count(cls, n) { return icon(n ? cls : cls + ' z', T.THUMB, n); }
+  function five() {
+    var w = el('span', 'five'), fg = el('span', 'fg');
+    for (var i = 0; i < 5; i++) { w.insertAdjacentHTML('beforeend', T.STAR); fg.insertAdjacentHTML('beforeend', T.STAR); }
+    w.appendChild(fg); return { el: w, fg: fg };
+  }
+  function thumb(no, cls) {
+    var t = el('span', cls), im = new Image(); im.alt = ''; im.decoding = 'async';
+    im.src = T.BASE + 'img/' + no + '-b.png'; t.appendChild(im); return t;         // the inspiration thumbnail
   }
 
   // one row per mark, built once; refreshes only change the numbers and the order
   LIST.forEach(function (m) {
     var a = el('a', 'tl-row'); a.href = T.BASE + '#m' + m.no;
     var rank = el('span', 'tl-rank');
-    var ti = el('span', 'tl-th'), im = new Image(); im.alt = ''; im.decoding = 'async';
-    im.src = T.BASE + 'img/' + m.no + '-b.png'; ti.appendChild(im);           // the inspiration thumbnail
     var nm = el('span', 'tl-name'); nm.appendChild(el('b', null, m.no)); nm.appendChild(el('span', null, m.name ? T.glue(m.name) : ''));
-    var meter = el('span', 'tl-meter'), mu = el('i', 'u'), md = el('i', 'd'); meter.appendChild(mu); meter.appendChild(md);
+    var sc = el('span', 'tl-score'), f = five(), num = el('span'); sc.appendChild(f.el); sc.appendChild(num);
     var n = el('span', 'tl-n');
-    a.appendChild(rank); a.appendChild(ti); a.appendChild(nm); a.appendChild(meter); a.appendChild(n);
-    rows[m.no] = { a: a, rank: rank, mu: mu, md: md, n: n, m: m };
+    a.appendChild(rank); a.appendChild(thumb(m.no, 'tl-th')); a.appendChild(nm); a.appendChild(sc); a.appendChild(n);
+    rows[m.no] = { a: a, rank: rank, sc: sc, fg: f.fg, num: num, n: n, m: m };
+    // and a column in "who voted what"
+    var th = el('th'); th.scope = 'col';
+    var ha = el('a'); ha.href = T.BASE + '#m' + m.no; ha.setAttribute('aria-label', 'Mark ' + m.no);
+    ha.appendChild(thumb(m.no, 'mini')); ha.appendChild(el('span', null, m.no));
+    th.appendChild(ha); headRow.appendChild(th);
   });
 
+  function score(t) { var n = t.rated + t.down; return n ? t.stars / n : null; }
   function render() {
-    var marks = (data && data.marks) || {}, most = 1;
-    var items = LIST.map(function (m, i) { var t = marks[m.no] || { up: 0, down: 0 }; most = Math.max(most, t.up + t.down); return { no: m.no, i: i, up: t.up, down: t.down }; });
+    var marks = (data && data.marks) || {};
+    var items = LIST.map(function (m, i) {
+      var t = marks[m.no] || {}; t = { up: t.up || 0, down: t.down || 0, stars: t.stars || 0, rated: t.rated || 0 };
+      return { no: m.no, i: i, up: t.up, down: t.down, rated: t.rated, score: score(t) };
+    });
+    function sc(x) { return x.score == null ? -1 : x.score; }
     items.sort(function (x, y) {
-      if (sortBy === 'liked') return (y.up - x.up) || (x.down - y.down) || (x.i - y.i);
+      if (sortBy === 'score') return (sc(y) - sc(x)) || ((y.rated + y.down) - (x.rated + x.down)) || (y.up - x.up) || (x.i - y.i);
+      if (sortBy === 'liked') return (y.up - x.up) || (sc(y) - sc(x)) || (x.down - y.down) || (x.i - y.i);
       if (sortBy === 'disliked') return (y.down - x.down) || (x.up - y.up) || (x.i - y.i);
       return x.i - y.i;
     });
     items.forEach(function (it, k) {
       var r = rows[it.no];
       r.rank.textContent = String(k + 1);
-      r.mu.style.width = (it.up / most * 100) + '%';
-      r.md.style.width = (it.down / most * 100) + '%';
+      r.fg.style.width = it.score == null ? '0' : (it.score / 5 * 100) + '%';
+      r.num.textContent = it.score == null ? '\u2013' : it.score.toFixed(1);
+      r.sc.classList.toggle('z', it.score == null);
       r.n.textContent = ''; r.n.appendChild(count('u', it.up)); r.n.appendChild(count('d', it.down));
-      r.a.setAttribute('aria-label', 'Mark ' + it.no + ', ' + (r.m.name || '') + ': ' + it.up + ' up, ' + it.down + ' down');
+      r.a.setAttribute('aria-label', 'Mark ' + it.no + ', ' + (r.m.name || '') + ': ' +
+        (it.score == null ? 'no score' : 'score ' + it.score.toFixed(1) + ' of 5') + ', ' + it.up + ' up, ' + it.down + ' down');
       listEl.appendChild(r.a);                  // appending in order moves each row into place
     });
     if (!LIST.length) { listEl.textContent = ''; listEl.appendChild(el('li', 'tl-empty', 'No marks in the list.')); }
+    who();
+  }
+
+  // who voted what: every name is set with textContent
+  function who() {
+    var people = (data && data.people) || [];
+    body.textContent = '';
+    if (!people.length) {
+      var tr = el('tr'), td = el('td', 'z', data ? 'Nobody has voted yet.' : '\u2013');
+      td.colSpan = LIST.length + 1; td.style.textAlign = 'left'; td.style.paddingLeft = '0';
+      tr.appendChild(td); body.appendChild(tr); return;
+    }
+    people.forEach(function (p) {
+      var tr = el('tr'), th = el('th', null, p.name); th.scope = 'row'; tr.appendChild(th);
+      LIST.forEach(function (m) {
+        var v = p.votes && p.votes[m.no], td = el('td'), say;
+        if (!v) { td.appendChild(el('span', 'z', '\u2013')); say = 'no vote'; }
+        else if (v.v === 'd') { td.appendChild(icon('c td', T.THUMB)); say = 'thumbs down'; }
+        else if (v.s > 0) { td.appendChild(icon('c st', T.STAR, v.s)); say = v.s + (v.s === 1 ? ' star' : ' stars'); }
+        else { td.appendChild(icon('c tu', T.THUMB)); say = 'thumbs up, no stars'; }
+        td.setAttribute('aria-label', p.name + ', mark ' + m.no + ': ' + say); td.title = say;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
   }
 
   function ago(iso) {
