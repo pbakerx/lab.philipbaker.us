@@ -7,7 +7,7 @@
  * That is all: the page, the index at the top, the counter and the animation follow.
  *
  *   no    the mark's number. The letters are fixed: A primary tile, B inspiration, C on the hex.
- *   name  the line under the number (Philip's words, sentence case).
+ *   name  the line under the number (Philip's words, sentence case). Blank leaves the line off.
  *   size  the A image's pixel size, as the import script prints it (keeps the page from jumping).
  *   tag   optional: a small label beside the number, e.g. "Recommended" or "New".
  */
@@ -28,4 +28,5 @@ window.BROCK_LOGOS = [
   { no: "14", name: "The hidden capital B", size: [2000, 1500] },
   { no: "15", name: "Lowercase and edgy", size: [2000, 1500] },
   { no: "16", name: "Simple typography", size: [1993, 1500] },
+  { no: "18", name: "", size: [2000, 1500] },
 ];

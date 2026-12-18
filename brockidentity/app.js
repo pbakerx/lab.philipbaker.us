@@ -91,7 +91,7 @@
 
   LIST.forEach(function (m, idx) {
     var ar = ratio(m), wide = ar > 1.6;   // a panorama: rail and tile sit side by side instead
-    var name = T.glue(m.name || ('Mark ' + m.no));
+    var given = m.name ? T.glue(m.name) : '', name = given || ('Mark ' + m.no);
 
     // index entry: the number only, so the opening screen gives nothing away
     var li = el('li'); li.style.setProperty('--i', idx);
@@ -107,7 +107,7 @@
     var rail = el('div', 'rail');
     rail.appendChild(el('div', 'no', m.no));
     rail.appendChild(el('span', 'code', 'Mark ' + m.no));
-    rail.appendChild(el('h2', null, name));
+    if (given) rail.appendChild(el('h2', null, given));
     if (m.tag) rail.appendChild(el('span', 'tag', m.tag));
     rail.appendChild(Votes.buttons(m.no));
     sec.appendChild(rail);
@@ -126,8 +126,9 @@
     // a quiet way out from any mark: back to the opening screen, or on to the tallies
     var nav = el('nav', 'tile-nav'); nav.setAttribute('aria-label', 'Leave mark ' + m.no);
     var home = el('a', null, 'Home'); home.href = '#top';
+    var sheet = el('a', null, 'Contact sheet'); sheet.href = '/brockidentity/contact-sheet/';
     var tal = el('a', null, 'See the tallies'); tal.href = '/brockidentity/tallies/';
-    nav.appendChild(home); nav.appendChild(tal); fig.appendChild(nav);
+    nav.appendChild(home); nav.appendChild(sheet); nav.appendChild(tal); fig.appendChild(nav);
 
     var cap = el('figcaption', 'under');
     var ths = el('div', 'ths');
@@ -185,7 +186,8 @@
   var dock = document.querySelector('.dock');
   var dockN = dock.querySelector('.dock-n b');
   var prevB = dock.querySelector('[data-go="-1"]'), nextB = dock.querySelector('[data-go="1"]');
-  dock.querySelector('.dock-n span').textContent = '/ ' + LIST.length;
+  // the last mark's number, not the count: the numbers skip (17 became 01's tile), and 18 of 17 would read wrong
+  dock.querySelector('.dock-n span').textContent = '/ ' + (LIST.length ? LIST[LIST.length - 1].no : '0');
   var current = -1, hero = document.querySelector('.hero');
 
   function where() {

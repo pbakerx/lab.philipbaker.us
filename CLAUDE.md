@@ -738,7 +738,12 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
   presentation from AechTech (Dec 17 2026). Each mark is shown three ways — **A** the primary
   tile, **B** the mark it grew from (the inspiration), **C** that mark on the black hexagon —
   under a number/letter code (06A, 06B, 06C) with Philip's name for it, and every mark has a
-  thumbs up / down. `/brockidentity/tallies` ranks them. **Not on the root index, not in
+  thumbs up / down. `/brockidentity/tallies` ranks them, and `/brockidentity/contact-sheet`
+  (Dec 18 2026, Philip: "a contact sheet of all the thumbs… like an artwork grid… german design")
+  lays every mark's B and C out on one strict grid — 4 across, then 3, then 2; the code in each
+  frame's corner, number and name under the pair, each pair a link to its mark; it prints as a
+  black-on-white sheet. Home, tiles and tallies all link to it (plain grey, never red). All three
+  pages are built from `logos.js`. **Not on the root index, not in
   `sitemap.xml`, `noindex, nofollow`, Vercel Insights only (no GA, no lab hamburger)** —
   same treatment as the two boards above. Always "Brock", never "Grok".
   - **The design rule is Philip's, and he graded the first pass a D for breaking it:** the
@@ -756,11 +761,15 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     `brockidentity/img/NN-a.jpg`, `NN-b.png`, `NN-c.png`, and a spare `NN-t.jpg`), and paste
     the line it prints into `brockidentity/logos.js` and give it a name. The page,
     the index numbers and the tallies all read from `logos.js`; bump its `?v=` in both HTML
-    files. A mark whose B and C come from a different export goes in the script's `PAIR` map:
+    files (and the contact sheet's). A mark whose B and C come from a different export goes in the script's `PAIR` map:
     **06's are `extra-ab22`** (the bubble B), and 06's own `_bw`/`_chevron` (the plain
-    wordmark) belong to **16**. Likewise the `MAIN` map: **01's A tile is
-    `brock-v9-17_main.png`** (the glossy 3D profile B, artboard 34), which replaced 01's own
-    `_main` on Dec 17 2026 — so export 17 is not a mark of its own, and the next new mark is 18. The names (the line under each number, e.g. "Simple typography") are
+    wordmark) belong to **16**. Likewise the `MAIN` map, which names a FILE (without `.png`):
+    **01's A tile is `brock-v9-17_main`** (the glossy 3D profile B, artboard 34), which replaced
+    01's own `_main` on Dec 17 2026 — so export 17 is not a mark of its own and the numbers skip
+    it (the dock reads "16 / 18", the last mark's number, not the count). **18's is
+    `brock-v9-18_main_lighter`** (Dec 18 2026: the brighter blue B, made after the navy `_main`,
+    which nearly vanished on the black tile). The next new mark is 19. A mark with a blank name
+    shows its number alone until Philip names it. The names (the line under each number, e.g. "Simple typography") are
     Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",
     "The B within B"). There are no descriptions: Philip had them taken out everywhere on Dec 17
     2026 ("we don't need these anywhere") — don't add a paragraph back under the tile.
