@@ -770,7 +770,10 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     it (the dock reads "16 / 18", the last mark's number, not the count). **18's is
     `brock-v9-19_main`** (Dec 18 2026, Philip: "it should b" that one — the glossy blue B; it
     replaced three earlier 18 mains, the navy `_main`, `_main_lighter` and
-    `_main_lighter_type-match`), so export 19 is not a mark of its own either. **The next new mark
+    `_main_lighter_type-match`), so export 19 is not a mark of its own either. That export carries a
+    cut-off glossy B from the pasteboard at its left edge; the script's `PAINT` map fills its left
+    1400 columns with the artboard grey (`scripts/brockidentity-paint.swift`, Swift because sips
+    cannot fill) before sizing it — Philip: "Paint it out". The export itself is untouched. **The next new mark
     is 20.** A mark with a blank name shows its number alone; 18 had none for an hour, then Philip
     named it "Mentor with book". The names (the line under each number, e.g. "Simple typography") are
     Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",
