@@ -46,5 +46,5 @@ for main in "$src"/*_main.png(N); do
   [[ -f "$hex" ]] && sips -Z 900 "$hex" --out "$out/$nn-c.png" >/dev/null || echo "  $nn: no _chevron.png" >&2
   w=$(sips -g pixelWidth  "$out/$nn-a.jpg" | awk '/pixelWidth/{print $2}')
   h=$(sips -g pixelHeight "$out/$nn-a.jpg" | awk '/pixelHeight/{print $2}')
-  echo "  { no: \"$nn\", name: \"\", size: [$w, $h], text: \"\" },"
+  echo "  { no: \"$nn\", name: \"\", size: [$w, $h] },"
 done

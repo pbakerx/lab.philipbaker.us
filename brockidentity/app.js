@@ -144,11 +144,6 @@
       ths.appendChild(th);
     });
     cap.appendChild(ths);
-    var note = el('div', 'note');
-    String(m.text || '').split(/\n\s*\n/).forEach(function (para) {
-      if (para.trim()) note.appendChild(el('p', null, para.trim()));
-    });
-    cap.appendChild(note);
     fig.appendChild(cap);
     sec.appendChild(fig);
 
