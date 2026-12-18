@@ -28,5 +28,5 @@ window.BROCK_LOGOS = [
   { no: "14", name: "The hidden capital B", size: [2000, 1500] },
   { no: "15", name: "Lowercase and edgy", size: [2000, 1500] },
   { no: "16", name: "Simple typography", size: [1993, 1500] },
-  { no: "18", name: "", size: [2000, 1500] },
+  { no: "18", name: "Mentor with book", size: [2000, 1500] },
 ];

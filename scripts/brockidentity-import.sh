@@ -22,10 +22,9 @@ typeset -A PAIR=( 06 extra-ab22 )
 #
 # A mark whose A tile is some other file goes in MAIN, by the file's name without .png:
 # 01's tile is brock-v9-17_main (the glossy 3D profile B, artboard 34, Dec 17 2026), which replaced
-# 01's own _main, so 17 is not imported as a mark of its own; 18's is brock-v9-18_main_lighter_type-match
-# (Dec 18 2026: the brighter blue B, with BROCK INSTITUTE in the B's blue; the navy _main all but
-# vanished on the black tile, and _main_lighter still had the cyan type).
-typeset -A MAIN=( 01 brock-v9-17_main 18 brock-v9-18_main_lighter_type-match )
+# 01's own _main, so 17 is not imported as a mark of its own; 18's is brock-v9-19_main (Dec 18 2026,
+# Philip: "it should b" that one: the glossy blue B and wordmark), so 19 is not a mark either.
+typeset -A MAIN=( 01 brock-v9-17_main 18 brock-v9-19_main )
 
 set -e
 src="$1"; shift || true

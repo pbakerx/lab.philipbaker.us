@@ -768,11 +768,11 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     **01's A tile is `brock-v9-17_main`** (the glossy 3D profile B, artboard 34), which replaced
     01's own `_main` on Dec 17 2026 — so export 17 is not a mark of its own and the numbers skip
     it (the dock reads "16 / 18", the last mark's number, not the count). **18's is
-    `brock-v9-18_main_lighter_type-match`** (Dec 18 2026: the brighter blue B with the wordmark in
-    the same blue; the navy `_main` nearly vanished on the black tile, and `_main_lighter` kept the
-    cyan type). The next new mark is 19. A mark with a blank name
-    shows its number alone. **18 is unnamed on purpose** (Philip, Dec 18 2026: "Leave it unnamed") —
-    don't ask for a name or make one up. The names (the line under each number, e.g. "Simple typography") are
+    `brock-v9-19_main`** (Dec 18 2026, Philip: "it should b" that one — the glossy blue B; it
+    replaced three earlier 18 mains, the navy `_main`, `_main_lighter` and
+    `_main_lighter_type-match`), so export 19 is not a mark of its own either. **The next new mark
+    is 20.** A mark with a blank name shows its number alone; 18 had none for an hour, then Philip
+    named it "Mentor with book". The names (the line under each number, e.g. "Simple typography") are
     Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",
     "The B within B"). There are no descriptions: Philip had them taken out everywhere on Dec 17
     2026 ("we don't need these anywhere") — don't add a paragraph back under the tile.
