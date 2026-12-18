@@ -740,8 +740,9 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
   under a number/letter code (06A, 06B, 06C) with Philip's name for it, and every mark has a
   thumbs up / down. `/brockidentity/tallies` ranks them, and `/brockidentity/contact-sheet`
   (Dec 18 2026, Philip: "a contact sheet of all the thumbs… like an artwork grid… german design")
-  lays every mark's B and C out on one strict grid — 4 across, then 3, then 2; the code in each
-  frame's corner, number and name under the pair, each pair a link to its mark; it prints as a
+  lays every mark's B thumbnail out on one strict grid — B only, no hex (Philip, the same day) —
+  6 across, then 5, 4, 3, 2 (a square stays about 105-175px); the code in each frame's corner, number and name under it, each one a
+  link to its mark; it prints as a
   black-on-white sheet. Home, tiles and tallies all link to it (plain grey, never red). All three
   pages are built from `logos.js`. **Not on the root index, not in
   `sitemap.xml`, `noindex, nofollow`, Vercel Insights only (no GA, no lab hamburger)** —
@@ -767,8 +768,9 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     **01's A tile is `brock-v9-17_main`** (the glossy 3D profile B, artboard 34), which replaced
     01's own `_main` on Dec 17 2026 — so export 17 is not a mark of its own and the numbers skip
     it (the dock reads "16 / 18", the last mark's number, not the count). **18's is
-    `brock-v9-18_main_lighter`** (Dec 18 2026: the brighter blue B, made after the navy `_main`,
-    which nearly vanished on the black tile). The next new mark is 19. A mark with a blank name
+    `brock-v9-18_main_lighter_type-match`** (Dec 18 2026: the brighter blue B with the wordmark in
+    the same blue; the navy `_main` nearly vanished on the black tile, and `_main_lighter` kept the
+    cyan type). The next new mark is 19. A mark with a blank name
     shows its number alone. **18 is unnamed on purpose** (Philip, Dec 18 2026: "Leave it unnamed") —
     don't ask for a name or make one up. The names (the line under each number, e.g. "Simple typography") are
     Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",

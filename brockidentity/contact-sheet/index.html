@@ -13,8 +13,9 @@
 <link rel="stylesheet" href="/brockidentity/style.css?v=17">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-  /* every mark's two thumbnails, B and C, on one strict grid: same squares, same gutters, one caption each.
-     Thumbnail-sized at every width, never bigger. Plain Inter, black and white, as the rest of the show. */
+  /* every mark's B thumbnail (the mark it grew from; not the hex: Philip, Dec 18 2026) on one strict grid:
+     same squares, same gutters, one caption each. Thumbnail-sized at every width, never bigger.
+     Plain Inter, black and white, as the rest of the show. */
   .cs { max-width: 1240px; margin: 0 auto; padding: 26px var(--pad) 64px; }
   .cs .bar a { color: var(--mute); text-decoration: none; }
   .cs .bar a.aech { color: var(--ink); }
@@ -24,12 +25,11 @@
 
   .sheet {
     list-style: none; margin: 0; padding: 28px 0 0; border-top: 1px solid var(--line);
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 32px; align-items: start;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 32px; align-items: start;
   }
   .cell a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
   .cell a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .fr { position: relative; aspect-ratio: 1; border-radius: 4px; background: var(--paper); overflow: hidden; }
+  .fr { display: block; position: relative; aspect-ratio: 1; border-radius: 4px; background: var(--paper); overflow: hidden; }
   .fr img { position: absolute; inset: 13%; width: 74%; height: 74%; object-fit: contain; }
   .fr i { position: absolute; left: 7px; bottom: 6px; font: 600 10px/1 var(--text); font-style: normal; color: #6f7a85; font-variant-numeric: tabular-nums; }
   .cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin-top: 12px; font-size: 13px; line-height: 1.4; }
@@ -42,18 +42,21 @@
   .js .cell { opacity: 0; transform: translateY(10px); }
   .js .cell.in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 40ms); }
 
-  @media (max-width: 1100px) { .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 720px)  { .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } .pair { gap: 6px; } .cap { font-size: 12px; gap: 0 8px; } }
+  /* more columns as the page narrows, so a square stays roughly 105-175px: thumbnail-sized, never bigger */
+  @media (max-width: 1100px) { .sheet { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 860px)  { .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; } }
+  @media (max-width: 600px)  { .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } .cap { font-size: 12px; gap: 0 8px; } }
+  @media (max-width: 400px)  { .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (prefers-reduced-motion: reduce) { .js .cell { opacity: 1; transform: none; transition: none; } }
 
-  /* it prints as a proper sheet: black on white, four across, nothing split over a page */
+  /* it prints as a proper sheet: black on white, six across, nothing split over a page */
   @media print {
     :root { --bg: #fff; --ink: #000; --soft: #222; --mute: #555; --line: #ccc; --paper: #fff; }
     @page { margin: 14mm; }
     .cs { max-width: none; padding: 0; }
     .cs .bar nav { display: none; }
     .cs .title { margin: 28pt 0 18pt; font-size: 26pt; }
-    .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20pt 14pt; padding-top: 14pt; }
+    .sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20pt 14pt; padding-top: 14pt; }
     .cell { break-inside: avoid; opacity: 1 !important; transform: none !important; }
     .fr { outline: .5pt solid #bbb; outline-offset: -.5pt; }
   }
@@ -72,7 +75,7 @@
   <h1 class="title"><b>Contact sheet</b> <span>Brock Institute identity</span></h1>
 
   <ol class="sheet"></ol>
-  <p class="cs-note">Prepared for Brock Institute by AechTech, December 2026. Each pair opens that mark in the presentation.</p>
+  <p class="cs-note">Prepared for Brock Institute by AechTech, December 2026. Each one opens that mark in the presentation.</p>
 </div>
 
 <script src="/brockidentity/logos.js?v=7"></script>
@@ -85,20 +88,17 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  // one cell per mark: B (the mark it grew from) and C (on the hex), the code in each frame's corner
+  // one cell per mark: its B thumbnail (the mark it grew from), the code in the frame's corner
   LIST.forEach(function (m, i) {
     var li = el('li', 'cell'); li.style.setProperty('--i', i);
     var a = el('a'); a.href = T.BASE + '#m' + m.no;
     a.setAttribute('aria-label', 'Mark ' + m.no + (m.name ? ', ' + m.name : '') + ': open it in the presentation');
-    var pair = el('span', 'pair');
-    ['b', 'c'].forEach(function (k) {
-      var fr = el('span', 'fr'), im = new Image();
-      im.alt = ''; im.decoding = 'async'; im.src = T.BASE + 'img/' + m.no + '-' + k + '.png';
-      fr.appendChild(im); fr.appendChild(el('i', null, m.no + k.toUpperCase())); pair.appendChild(fr);
-    });
+    var fr = el('span', 'fr'), im = new Image();
+    im.alt = ''; im.decoding = 'async'; im.src = T.BASE + 'img/' + m.no + '-b.png';
+    fr.appendChild(im); fr.appendChild(el('i', null, m.no + 'B'));
     var cap = el('span', 'cap'); cap.appendChild(el('b', null, m.no));
     cap.appendChild(el('span', null, m.name ? T.glue(m.name) : ''));
-    a.appendChild(pair); a.appendChild(cap); li.appendChild(a); sheet.appendChild(li);
+    a.appendChild(fr); a.appendChild(cap); li.appendChild(a); sheet.appendChild(li);
   });
   if (!LIST.length) sheet.appendChild(el('li', null, 'No marks in the list.'));
 
