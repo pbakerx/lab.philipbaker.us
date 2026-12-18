@@ -123,6 +123,12 @@
     tile.addEventListener('click', function () { openLB(idx, 0); });
     fig.appendChild(tile);
 
+    // a quiet way out from any mark: back to the opening screen, or on to the tallies
+    var nav = el('nav', 'tile-nav'); nav.setAttribute('aria-label', 'Leave mark ' + m.no);
+    var home = el('a', null, 'Home'); home.href = '#top';
+    var tal = el('a', null, 'See the tallies'); tal.href = '/brockidentity/tallies/';
+    nav.appendChild(home); nav.appendChild(tal); fig.appendChild(nav);
+
     var cap = el('figcaption', 'under');
     var ths = el('div', 'ths');
     [1, 2].forEach(function (v) {
