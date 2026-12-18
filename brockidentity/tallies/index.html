@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallies · Brock Institute identity · AechTech</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23b3bdc7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brockidentity/style.css?v=11">
+<style>
+  /* the same plain type as the presentation's opening screen: Inter, black and white, nothing else */
+  .tl { max-width: 1040px; margin: 0 auto; padding: 26px var(--pad) 80px; }
+  .tl .title { margin: clamp(40px, 8vh, 90px) 0 clamp(28px, 5vh, 48px); font-size: clamp(32px, 4.4vw, 60px); }
+  .tl .bar a { color: var(--mute); text-decoration: none; }
+  .tl .bar a.aech { color: var(--ink); }
+  .tl .bar a:hover { color: var(--ink); }
+  .tl-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 64px); padding-top: 18px; border-top: 1px solid var(--line); }
+  .tl-facts p { margin: 0; }
+  .tl-facts .v { font-size: 22px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tl-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: clamp(36px, 6vh, 56px) 0 0; padding: 18px 0 14px; border-top: 1px solid var(--line); }
+  .tl-sort { display: flex; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; }
+  .tl-sort .lbl { margin: 0; }
+  .tl-sort button, .tl-refresh {
+    padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; cursor: pointer;
+    font: 500 15px/1.4 var(--text); color: var(--mute);
+  }
+  .tl-sort button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tl-refresh:hover, .tl-sort button:hover { color: var(--ink); }
+  .tl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .tl-row {
+    display: grid; grid-template-columns: 28px 56px minmax(0, 1fr) minmax(120px, 32%) 112px; align-items: center;
+    gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+  }
+  .tl-row:hover .tl-name span { text-decoration: underline; text-underline-offset: 3px; }
+  .tl-rank { font-size: 15px; font-weight: 500; color: var(--mute); text-align: right; font-variant-numeric: tabular-nums; }
+  .tl-th { position: relative; width: 56px; height: 56px; border-radius: 4px; background: var(--paper); }
+  .tl-th img { position: absolute; inset: 13%; width: 74%; height: 74%; object-fit: contain; }
+  .tl-name { font-size: 15px; line-height: 1.35; }
+  .tl-name b { font-weight: 600; color: var(--ink); margin-right: .6em; font-variant-numeric: tabular-nums; }
+  .tl-name span { font-weight: 400; color: var(--soft); }
+  .tl-meter { display: flex; height: 6px; background: rgba(237, 242, 246, .08); }
+  .tl-meter i { display: block; height: 100%; transition: width .6s var(--ease); }
+  .tl-meter .u { background: var(--ink); }
+  .tl-meter .d { background: #6b747d; }
+  .tl-n { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tl-n span { display: inline-flex; align-items: center; gap: 6px; }
+  .tl-n svg { width: 15px; height: 15px; color: var(--mute); }
+  .tl-n .d svg { transform: scaleY(-1); }
+  .tl-n .z { color: var(--faint); font-weight: 400; }
+  .tl-note { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
+  .tl-empty { padding: 40px 0; color: var(--mute); }
+  @media (max-width: 640px) {
+    .tl-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tl-facts .v { font-size: 18px; }
+    .tl-row { grid-template-columns: 22px 48px minmax(0, 1fr) 92px; gap: 12px; }
+    .tl-th { width: 48px; height: 48px; }
+    .tl-meter { grid-column: 3 / span 2; grid-row: 2; }
+    .tl-name span { display: block; }
+  }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="tl">
+  <div class="bar">
+    <a class="aech" href="https://aechtech.com" target="_blank" rel="noopener">AechTech</a>
+    <a href="/brockidentity/">Back to the presentation</a>
+  </div>
+  <h1 class="title"><b>Tallies</b> <span>Brock Institute identity</span></h1>
+
+  <div class="tl-facts" aria-live="polite">
+    <div><p class="lbl">Voters</p><p class="v" data-f="voters">–</p></div>
+    <div><p class="lbl">Votes</p><p class="v" data-f="votes">–</p></div>
+    <div><p class="lbl">Last vote</p><p class="v" data-f="last">–</p></div>
+  </div>
+
+  <div class="tl-bar">
+    <div class="tl-sort" role="group" aria-label="Sort by">
+      <p class="lbl">Sort</p>
+      <button type="button" data-sort="liked" aria-pressed="true">Most liked</button>
+      <button type="button" data-sort="disliked" aria-pressed="false">Most disliked</button>
+      <button type="button" data-sort="number" aria-pressed="false">By number</button>
+    </div>
+    <button type="button" class="tl-refresh">Refresh</button>
+  </div>
+
+  <ol class="tl-list"></ol>
+  <p class="tl-note">One vote per mark per browser; the newest one counts. It refreshes by itself every 20 seconds while this page is open.</p>
+</div>
+
+<script src="/brockidentity/logos.js?v=4"></script>
+<script src="/brockidentity/tile.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var LIST = window.BROCK_LOGOS || [], T = window.BrockTile;
+  var listEl = document.querySelector('.tl-list');
+  var sortBy = 'liked', data = null, rows = {};
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function count(cls, n) {
+    var s = el('span', n ? cls : cls + ' z'); s.innerHTML = T.THUMB;   // our own static icon
+    s.appendChild(document.createTextNode(String(n))); return s;
+  }
+
+  // one row per mark, built once; refreshes only change the numbers and the order
+  LIST.forEach(function (m) {
+    var a = el('a', 'tl-row'); a.href = T.BASE + '#m' + m.no;
+    var rank = el('span', 'tl-rank');
+    var ti = el('span', 'tl-th'), im = new Image(); im.alt = ''; im.decoding = 'async';
+    im.src = T.BASE + 'img/' + m.no + '-b.png'; ti.appendChild(im);           // the inspiration thumbnail
+    var nm = el('span', 'tl-name'); nm.appendChild(el('b', null, m.no)); nm.appendChild(el('span', null, m.name || ('Mark ' + m.no)));
+    var meter = el('span', 'tl-meter'), mu = el('i', 'u'), md = el('i', 'd'); meter.appendChild(mu); meter.appendChild(md);
+    var n = el('span', 'tl-n');
+    a.appendChild(rank); a.appendChild(ti); a.appendChild(nm); a.appendChild(meter); a.appendChild(n);
+    rows[m.no] = { a: a, rank: rank, mu: mu, md: md, n: n, m: m };
+  });
+
+  function render() {
+    var marks = (data && data.marks) || {}, most = 1;
+    var items = LIST.map(function (m, i) { var t = marks[m.no] || { up: 0, down: 0 }; most = Math.max(most, t.up + t.down); return { no: m.no, i: i, up: t.up, down: t.down }; });
+    items.sort(function (x, y) {
+      if (sortBy === 'liked') return (y.up - x.up) || (x.down - y.down) || (x.i - y.i);
+      if (sortBy === 'disliked') return (y.down - x.down) || (x.up - y.up) || (x.i - y.i);
+      return x.i - y.i;
+    });
+    items.forEach(function (it, k) {
+      var r = rows[it.no];
+      r.rank.textContent = String(k + 1);
+      r.mu.style.width = (it.up / most * 100) + '%';
+      r.md.style.width = (it.down / most * 100) + '%';
+      r.n.textContent = ''; r.n.appendChild(count('u', it.up)); r.n.appendChild(count('d', it.down));
+      r.a.setAttribute('aria-label', 'Mark ' + it.no + ', ' + (r.m.name || '') + ': ' + it.up + ' up, ' + it.down + ' down');
+      listEl.appendChild(r.a);                  // appending in order moves each row into place
+    });
+    if (!LIST.length) { listEl.textContent = ''; listEl.appendChild(el('li', 'tl-empty', 'No marks in the list.')); }
+  }
+
+  function ago(iso) {
+    var s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    if (s < 60) return 'Just now';
+    if (s < 3600) return Math.round(s / 60) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' hr ago';
+    return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+  var facts = {};
+  document.querySelectorAll('[data-f]').forEach(function (p) { facts[p.dataset.f] = p; });
+  function summary() {
+    if (!data) return;
+    facts.voters.textContent = String(data.voters || 0);
+    facts.votes.textContent = String(data.votes || 0);
+    facts.last.textContent = data.last ? ago(data.last) : 'None yet';
+  }
+
+  var loading = false;
+  function load() {
+    if (loading) return; loading = true;
+    fetch('/api/brockvotes', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { data = j; summary(); render(); })
+      .catch(function () { if (!data) facts.last.textContent = 'Not answering. Try Refresh.'; })
+      .then(function () { loading = false; });
+  }
+
+  document.querySelectorAll('.tl-sort button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sortBy = b.dataset.sort;
+      document.querySelectorAll('.tl-sort button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  document.querySelector('.tl-refresh').addEventListener('click', load);
+  setInterval(function () { if (!document.hidden) load(); }, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  render(); load();
+})();
+</script>
+</body>
+</html>

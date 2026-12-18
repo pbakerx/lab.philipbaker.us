@@ -734,6 +734,45 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     open-commitments notes, and softens three schedule entries that quoted private email
     verbatim. Those originals stay on the NAS. Keep it that way when regenerating.
 
+- **/brockidentity** — **unlisted client link** for Brock Institute: the logo identity
+  presentation from AechTech (Dec 17 2026). Each mark is shown three ways — **A** the primary
+  tile, **B** the mark it grew from (the inspiration), **C** that mark on the black hexagon —
+  under a number/letter code (06A, 06B, 06C) with a short description, and every mark has a
+  thumbs up / down. `/brockidentity/tallies` ranks them. **Not on the root index, not in
+  `sitemap.xml`, `noindex, nofollow`, Vercel Insights only (no GA, no lab hamburger)** —
+  same treatment as the two boards above. Always "Brock", never "Grok".
+  - **The design rule is Philip's, and he graded the first pass a D for breaking it:** the
+    opening screen comes BEFORE the logos, so it must not look like one. Plain Inter (light
+    and bold, nothing else), black and white, no colour, no gradient, no big styled type, no
+    logos on the opening screen at all (it lists the numbers only, so nothing is given away).
+    The tallies page is the same, and it shows each mark's **B thumbnail on its light
+    square**, never a shrunken A tile. Thumbnails are only ever shown thumbnail-sized — the
+    enlarged view of a B or C is a 220px square, never a big image.
+  - **Adding a mark:** export `brock-v9-NN_main.png`, `_bw.png` (B) and `_chevron.png` (C)
+    into `03. Brock Institute/Identity Development/v9_PNG_Exports/`, run
+    `scripts/brockidentity-import.sh "<that folder>" NN` (sips only; writes
+    `brockidentity/img/NN-a.jpg`, `NN-b.png`, `NN-c.png`, and a spare `NN-t.jpg`), and paste
+    the line it prints into `brockidentity/logos.js` with a name and a description. The page,
+    the index numbers and the tallies all read from `logos.js`; bump its `?v=` in both HTML
+    files. A mark whose B and C come from a different export goes in the script's `PAIR` map:
+    **06's are `extra-ab22`** (the bubble B), and 06's own `_bw`/`_chevron` (the plain
+    wordmark) belong to **16**. Names and descriptions are Claude's drafts — Philip edits them.
+  - Every asset path is root-absolute (`/brockidentity/…`): with no `trailingSlash` set,
+    Vercel also serves `/brockidentity` with no slash, and relative paths would 404 there.
+  - **Votes** — `api/brockvotes.js` + `lib/brockvotes.js`, on the lab's Blob store, per the
+    Vault's Blob note: every vote is a NEW object at
+    `brockvotes/<NN>/<voter hmac>.<u|d|n>.<stamp>.json` (state in the pathname, so a tally is
+    one `list()`; the newest object per mark and voter wins; older ones are tidied). The voter
+    is a random id in `localStorage["brockidentity-votes-v1"]` — one vote per mark per
+    browser, not per person; only its HMAC (`BROCKVOTES_SECRET`, else `WIDGET_MAKER_SECRET`,
+    else the Blob token) reaches the store. Pressing your own vote again sends `none`. Votes
+    made offline wait in `pending` and are sent on reload or reconnect. Origin check,
+    150 posts per 10 minutes per IP, `no-store`. To wipe the tallies before a real review,
+    delete the `brockvotes/` objects (`npx vercel blob list/del … --rw-token "$TOKEN"`, see
+    /widget-maker).
+  - `og.jpg` is a headless-Chrome shot of the opening screen at 1200×630 — re-shoot it if
+    that screen changes.
+
 - **/missile-command** — one-file tribute to the 1980 arcade game (Sep 18 2026). Canvas, no
   assets, no build. Philip made it phone-only; the desktop layer was added on top, and on a
   phone it must stay exactly as he made it (same wording, same rotate gate).

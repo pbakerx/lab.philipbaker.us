@@ -90,6 +90,10 @@ EXCLUDED = {
         "does not get sent to Google Analytics",
     "OKEII-SRA-Deployment/index.html":
         "unlisted client review link — same reason",
+    "brockidentity/index.html":
+        "unlisted client presentation (the Brock Institute logo review) — same reason",
+    "brockidentity/tallies/index.html":
+        "its vote tallies — same reason",
     "AcrobatAnt-HNDACR-Fall-Digital/rounds/*/ads/*/*.html":
         "individual ad creatives, served inside an iframe via srcdoc",
     "honda-acura/ads/*/index.html":
