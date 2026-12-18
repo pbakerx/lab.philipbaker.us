@@ -769,7 +769,8 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     it (the dock reads "16 / 18", the last mark's number, not the count). **18's is
     `brock-v9-18_main_lighter`** (Dec 18 2026: the brighter blue B, made after the navy `_main`,
     which nearly vanished on the black tile). The next new mark is 19. A mark with a blank name
-    shows its number alone until Philip names it. The names (the line under each number, e.g. "Simple typography") are
+    shows its number alone. **18 is unnamed on purpose** (Philip, Dec 18 2026: "Leave it unnamed") —
+    don't ask for a name or make one up. The names (the line under each number, e.g. "Simple typography") are
     Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",
     "The B within B"). There are no descriptions: Philip had them taken out everywhere on Dec 17
     2026 ("we don't need these anywhere") — don't add a paragraph back under the tile.
