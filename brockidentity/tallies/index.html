@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brockidentity/style.css?v=11">
+<link rel="stylesheet" href="/brockidentity/style.css?v=12">
 <style>
   /* the same plain type as the presentation's opening screen: Inter, black and white, nothing else */
   .tl { max-width: 1040px; margin: 0 auto; padding: 26px var(--pad) 80px; }
@@ -92,8 +92,8 @@
   <p class="tl-note">One vote per mark per browser; the newest one counts. It refreshes by itself every 20 seconds while this page is open.</p>
 </div>
 
-<script src="/brockidentity/logos.js?v=4"></script>
-<script src="/brockidentity/tile.js?v=2"></script>
+<script src="/brockidentity/logos.js?v=5"></script>
+<script src="/brockidentity/tile.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -113,7 +113,7 @@
     var rank = el('span', 'tl-rank');
     var ti = el('span', 'tl-th'), im = new Image(); im.alt = ''; im.decoding = 'async';
     im.src = T.BASE + 'img/' + m.no + '-b.png'; ti.appendChild(im);           // the inspiration thumbnail
-    var nm = el('span', 'tl-name'); nm.appendChild(el('b', null, m.no)); nm.appendChild(el('span', null, m.name || ('Mark ' + m.no)));
+    var nm = el('span', 'tl-name'); nm.appendChild(el('b', null, m.no)); nm.appendChild(el('span', null, T.glue(m.name || ('Mark ' + m.no))));
     var meter = el('span', 'tl-meter'), mu = el('i', 'u'), md = el('i', 'd'); meter.appendChild(mu); meter.appendChild(md);
     var n = el('span', 'tl-n');
     a.appendChild(rank); a.appendChild(ti); a.appendChild(nm); a.appendChild(meter); a.appendChild(n);

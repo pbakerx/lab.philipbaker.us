@@ -91,7 +91,7 @@
 
   LIST.forEach(function (m, idx) {
     var ar = ratio(m), wide = ar > 1.6;   // a panorama: rail and tile sit side by side instead
-    var name = m.name || ('Mark ' + m.no);
+    var name = T.glue(m.name || ('Mark ' + m.no));
 
     // index entry: the number only, so the opening screen gives nothing away
     var li = el('li'); li.style.setProperty('--i', idx);

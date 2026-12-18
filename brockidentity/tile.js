@@ -7,5 +7,7 @@
     '<path d="M7 11.2 10.4 4.7c.5-1 1.7-1.4 2.6-.8.8.5 1.1 1.5.8 2.4L12.9 9.6h5.6c1.3 0 2.3 1.2 2 2.5l-1.4 6.5c-.2.9-1 1.6-2 1.6H7"/>' +
     '</svg>';
   // root-absolute, because Vercel also serves these pages at /brockidentity with no trailing slash
-  window.BrockTile = { THUMB: THUMB, BASE: '/brockidentity/' };
+  // a single letter stays on the line with the word before it: "Lowercase b" never breaks between the two
+  function glue(s) { return String(s).replace(/ (?=[A-Za-z](?:[^A-Za-z]|$))/g, '\u00a0'); }
+  window.BrockTile = { THUMB: THUMB, BASE: '/brockidentity/', glue: glue };
 })();

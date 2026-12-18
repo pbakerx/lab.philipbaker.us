@@ -756,7 +756,9 @@ out a 503. **A Realtime row has still not been seen; that needs Philip's GA logi
     the index numbers and the tallies all read from `logos.js`; bump its `?v=` in both HTML
     files. A mark whose B and C come from a different export goes in the script's `PAIR` map:
     **06's are `extra-ab22`** (the bubble B), and 06's own `_bw`/`_chevron` (the plain
-    wordmark) belong to **16**. Names and descriptions are Claude's drafts — Philip edits them.
+    wordmark) belong to **16**. The names (the line under each number, e.g. "Simple typography") are
+    Philip's, set Dec 17 2026, in sentence case with letters kept as he wrote them ("Lowercase b",
+    "The B within B"). The descriptions are still Claude's drafts.
   - Every asset path is root-absolute (`/brockidentity/…`): with no `trailingSlash` set,
     Vercel also serves `/brockidentity` with no slash, and relative paths would 404 there.
   - **Votes** — `api/brockvotes.js` + `lib/brockvotes.js`, on the lab's Blob store, per the
